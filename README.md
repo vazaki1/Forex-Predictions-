@@ -20,6 +20,13 @@ to the top of `data/posts.json`. Commit and push, and the post is live in about 
 Options: `--category Crypto`, `--date 2026-12-02`, `--affiliate` (adds the disclosure box),
 `--pdf guides/<file>.pdf` (adds a "Read the strategy PDF" button).
 
+## Trades on the home page
+
+- Trade of the day: `python3 tools/add_trade.py add --daily --symbol ... --tv ... --side buy --entry ... --target ... --invalidation ...`
+- Featured intraday trade: same command without `--daily`. Buy shows a green icon, sell a red one.
+- Record the result: `python3 tools/add_trade.py status <trade-id> hit` (or `stopped`). Record losses too.
+- The Featured trades section stays hidden until the first trade is added.
+
 ## Add a strategy PDF
 
 1. Put the file in `guides/`.

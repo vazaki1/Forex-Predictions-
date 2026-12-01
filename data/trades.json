@@ -1,0 +1,14 @@
+{
+  "daily": {
+    "symbol": "WTI crude oil",
+    "tv": "TVC:USOIL",
+    "side": "buy",
+    "timeframe": "Daily chart idea",
+    "date": "2026-12-01",
+    "entry": "Near the midpoint of the fair value gap, where price reacted today",
+    "target": "Internal range liquidity ($$), then the fair value gap above it",
+    "invalidation": "Price takes out the swing low that caused the CISD displacement",
+    "post": "2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high"
+  },
+  "featured": []
+}
