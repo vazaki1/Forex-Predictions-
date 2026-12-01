@@ -1,2 +1,34 @@
-# Forex-Predictions-
-We give forex Predictions and forecast 
+# Forex Predictions
+
+Static site (plain HTML, no build step). Vercel deploys it on every push to `main`.
+
+## Add a daily prediction
+
+1. Save the chart screenshot (PNG or JPG).
+2. Write the explanation as plain text. Separate paragraphs with a blank line.
+3. Run:
+
+```
+python3 tools/add_post.py --image eurusd.png --title "EUR/USD: buyers defend 1.0500" \
+  --excerpt "One-line summary for the home page." --body-file eurusd.txt \
+  --pair FX:EURUSD --alt "EUR/USD hourly chart with the order block marked"
+```
+
+The tool shrinks the image to WebP (about 100 KB), saves it in `images/`, and adds the post
+to the top of `data/posts.json`. Commit and push, and the post is live in about a minute.
+
+Options: `--category Crypto`, `--date 2026-12-02`, `--affiliate` (adds the disclosure box),
+`--pdf guides/<file>.pdf` (adds a "Read the strategy PDF" button).
+
+## Add a strategy PDF
+
+1. Put the file in `guides/`.
+2. Add an entry to `data/guides.json` (title, description, file, pages, level, updated).
+3. Add its URL to `sitemap.xml`.
+
+## Files
+
+- `index.html` – the whole site
+- `data/posts.json`, `data/guides.json` – content
+- `images/`, `guides/` – uploads
+- `ads.txt`, `robots.txt`, `sitemap.xml`, `vercel.json` – AdSense and SEO setup

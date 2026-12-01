@@ -20,9 +20,9 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:18px;height:56px}
-.logo{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo{flex:none;white-space:nowrap;font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:19px;display:flex;align-items:center;gap:8px}
 .logo i{width:22px;height:22px;border-radius:6px;background:var(--brand);display:inline-block}
-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav{display:flex;gap:4px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
 nav a{padding:6px 12px;border-radius:99px;text-decoration:none;font-size:15px;color:var(--muted);white-space:nowrap}
 nav a:hover,nav a.on{color:var(--text);background:var(--surface)}
 button,.btn{font:inherit;cursor:pointer}
@@ -62,13 +62,21 @@ input,textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--
 footer{border-top:1px solid var(--line);margin-top:48px;padding:32px 0 48px;color:var(--muted);font-size:14px}
 footer nav{margin:0 0 14px;flex-wrap:wrap}
 footer p{max-width:46em}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.full{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line);margin:20px 0}
+.guide{display:flex;gap:20px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface);margin-bottom:14px}
+.guide p{color:var(--muted);font-size:15px;margin-top:6px;max-width:44em}
+.guide .btn{flex:none}
+@media(max-width:600px){.guide{flex-direction:column;align-items:flex-start}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+@media(max-width:640px){.bar{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:6px;row-gap:4px}.icon{margin-left:auto}nav{order:3;width:100%;margin-left:0}.search{max-width:none;margin-left:0;flex:1 1 100%}}
 .view{display:none}.view.on{display:block}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="logo" href="#home"><i></i>Forex Predictions</a>
-<nav aria-label="Main"><a href="#home" data-r="home">Home</a><a href="#markets" data-r="markets">Charts</a><a href="#news" data-r="news">News</a><a href="#about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#home" data-r="home">Home</a><a href="#markets" data-r="markets">Charts</a><a href="#news" data-r="news">News</a><a href="#learn" data-r="learn">Learn</a><a href="#about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
 <button class="icon" id="theme" aria-label="Toggle light and dark mode">◐</button>
 </div><div id="tape"></div></header>
 
@@ -95,6 +103,12 @@ footer p{max-width:46em}
 
 <!-- ARTICLE -->
 <div class="view" id="v-post"><section><article class="prose" id="article"></article></section></div>
+
+<!-- LEARN -->
+<div class="view" id="v-learn"><section><h2>Learn the strategy</h2>
+<p class="lead" style="margin:0 0 22px">Free PDF guides that explain the method behind our predictions.</p>
+<div id="guides"></div>
+<div class="note"><b>Education only.</b> These guides explain a method. They are not trading advice, and trading carries a high risk of loss.</div></section></div>
 
 <!-- ABOUT -->
 <div class="view" id="v-about"><section class="prose"><h1 style="font-size:40px">About us</h1>
@@ -137,15 +151,15 @@ footer p{max-width:46em}
 <p>© 2026 Forex Predictions. Trading carries a high risk of loss. Content is educational, not financial advice. Some links are affiliate links.</p></div></footer>
 
 <script>
-var POSTS=[
-{id:"eurusd-week-ahead",t:"EUR/USD: the levels that matter this week",d:"Dec 1, 2026",c:"Forex",x:"Where buyers and sellers last stepped in, and what central bank data could change.",a:["#6d1a2e","#1a0a10"],aff:0,
-b:["Price action in EUR/USD is shaped by rate expectations on both sides of the Atlantic. Start with the daily chart: note the last swing high and low, and treat them as reference points, not promises.","<!-- EDIT: replace with your own, human-edited analysis. Aim for 600+ words with your own reasoning. -->"]},
-{id:"bitcoin-range",t:"Bitcoin: reading the range before the breakout",d:"Dec 1, 2026",c:"Crypto",x:"A simple way to frame support, resistance and volume without indicators overload.",a:["#8a2440","#0b0b0b"],aff:0,b:["Ranges tell you where the market is undecided. Mark the highs and lows, watch volume at the edges, and wait for a close outside before reacting.","<!-- EDIT: add your analysis -->"]},
-{id:"best-forex-brokers",t:"How to choose a forex broker: costs, regulation, risk",d:"Dec 1, 2026",c:"Guides",x:"A checklist for comparing spreads, licences and withdrawal rules.",a:["#4a1120","#6d1a2e"],aff:1,b:["Compare regulation first, then total cost: spread, commission, overnight financing and withdrawal fees. Check whether the broker is licensed in your country.","<!-- EDIT: add real pros/cons table and your affiliate links with rel=\"sponsored nofollow\" -->"]}];
+var POSTS=[],GUIDES=[],ready=false;
 var PAIRS=[["EURUSD","FX:EURUSD"],["GBPUSD","FX:GBPUSD"],["USDJPY","FX:USDJPY"],["XAUUSD","OANDA:XAUUSD"],["BTCUSD","BITSTAMP:BTCUSD"],["ETHUSD","BITSTAMP:ETHUSD"],["US30","CAPITALCOM:US30"]];
 var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(d){try{return new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}catch(e){return d}}
 function art(a){return '<svg viewBox="0 0 160 100" preserveAspectRatio="none"><defs><linearGradient id="g'+a[0].slice(1)+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a[0]+'"/><stop offset="1" stop-color="'+a[1]+'"/></linearGradient></defs><rect width="160" height="100" fill="url(#g'+a[0].slice(1)+')"/><path d="M0 78 22 62 40 70 62 44 84 54 108 28 130 38 160 12" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'}
-function list(f){f=(f||"").toLowerCase();var h="";POSTS.forEach(function(p){if((p.t+p.x+p.c).toLowerCase().indexOf(f)<0)return;h+='<a class="card" href="#post-'+p.id+'"><div class="art">'+art(p.a)+'</div><div class="meta">'+p.c+' · '+p.d+'</div><h3>'+p.t+'</h3><p>'+p.x+'</p></a>'});$("#posts").innerHTML=h||'<p class="lead">No articles match that search. Try “EUR/USD” or “Bitcoin”.</p>'}
+function thumb(p){return p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.title)+'" loading="lazy" decoding="async">':art(p.art||["#6d1a2e","#1a0a10"])}
+function list(f){f=(f||"").toLowerCase();var h="";POSTS.forEach(function(p){if((p.title+p.excerpt+p.category).toLowerCase().indexOf(f)<0)return;h+='<a class="card" href="#post-'+esc(p.id)+'"><div class="art">'+thumb(p)+'</div><div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p></a>'});$("#posts").innerHTML=h||'<p class="lead">No articles match that search. Try “EUR/USD” or “Bitcoin”.</p>'}
+function learn(){$("#guides").innerHTML=GUIDES.map(function(g){return '<div class="guide"><div><div class="meta">'+esc(g.level||"Guide")+' · '+esc(g.pages)+' pages · Updated '+fmt(g.updated)+'</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.description)+'</p></div><a class="btn" href="'+esc(g.file)+'" target="_blank" rel="noopener">Open PDF</a></div>'}).join("")||'<p class="lead">No guides have been published yet.</p>'}
 function widget(el,src,cfg){el.innerHTML="";var w=document.createElement("div");w.className="tradingview-widget-container";w.style.cssText="height:100%;width:100%";var i=document.createElement("div");i.className="tradingview-widget-container__widget";i.style.cssText="height:100%;width:100%";w.appendChild(i);var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-"+src+".js";s.async=true;cfg.colorTheme=dark()?"dark":"light";cfg.isTransparent=true;s.text=JSON.stringify(cfg);w.appendChild(s);el.appendChild(w)}
 function dark(){var t=document.documentElement.dataset.theme;return t?t=="dark":matchMedia("(prefers-color-scheme:dark)").matches}
 var sym="FX:EURUSD",loaded={};
@@ -154,9 +168,13 @@ function tape(){widget($("#tape"),"ticker-tape",{symbols:[{proName:"FX:EURUSD",t
 function chips(){$("#chips").innerHTML=PAIRS.map(function(p){return '<button class="chip" data-s="'+p[1]+'" aria-pressed="'+(p[1]==sym)+'">'+p[0]+'</button>'}).join("")}
 $("#chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;sym=b.dataset.s;chips();chart()};
 $("#q").oninput=function(e){list(e.target.value)};
-function post(id){var p=POSTS.filter(function(x){return x.id==id})[0];if(!p)return location.hash="#home";document.title=p.t+" – Forex Predictions";
-$("#article").innerHTML='<div class="meta">'+p.c+' · '+p.d+'</div><h1 style="font-size:40px">'+p.t+'</h1>'+(p.aff?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+'<div class="art" style="margin-top:20px">'+art(p.a)+'</div>'+p.b.map(function(x){return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("")+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
-function route(){var h=(location.hash||"#home").slice(1),v=h,pid;if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
+function post(id){if(!ready)return;var p=POSTS.filter(function(x){return x.id==id})[0];if(!p)return location.hash="#home";document.title=p.title+" – Forex Predictions";
+var img=p.image?'<img class="full" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.title)+'" width="'+(p.imageW||1600)+'" height="'+(p.imageH||1000)+'" fetchpriority="high" decoding="async">':'<div class="art" style="margin-top:20px">'+art(p.art||["#6d1a2e","#1a0a10"])+'</div>';
+var acts=(p.pair?'<a class="btn" href="#chart-'+esc(p.pair)+'">Open live chart</a>':'')+(p.pdf?'<a class="btn" href="'+esc(p.pdf)+'" target="_blank" rel="noopener">Read the strategy PDF</a>':'');
+$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+img+(acts?'<div class="actions">'+acts+'</div>':'')+p.body.map(function(x){return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("")+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
+function route(){var h=(location.hash||"#home").slice(1),v=h,pid;
+if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
+else if(h.indexOf("chart-")==0){var s=decodeURIComponent(h.slice(6));if(/^[A-Za-z0-9_.:!-]+$/.test(s)&&s!=sym){sym=s;loaded.m=0}v="markets"}
 if(!$("#v-"+v)){v="home"}
 document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id=="v-"+v)});
 document.querySelectorAll("nav a[data-r]").forEach(function(a){a.classList.toggle("on",a.dataset.r==v)});
@@ -167,7 +185,12 @@ if(v=="news"&&!loaded.n){loaded.n=1;widget($("#newsbox"),"timeline",{feedMode:"m
 scrollTo(0,0)}
 $("#theme").onclick=function(){var n=dark()?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("th",n)}catch(e){}tape();loaded={};if($("#v-markets").classList.contains("on")){chart()}route()};
 try{var s=localStorage.getItem("th");if(s)document.documentElement.dataset.theme=s}catch(e){}
-addEventListener("hashchange",route);list();route();
+function start(){ready=true;list();learn();route()}
+route();
+Promise.all([fetch("data/posts.json").then(function(r){return r.json()}),fetch("data/guides.json").then(function(r){return r.json()})])
+.then(function(d){POSTS=d[0];GUIDES=d[1];start()})
+.catch(function(){$("#posts").innerHTML='<p class="lead">Articles could not be loaded. Refresh the page to try again.</p>';start()});
+addEventListener("hashchange",route);
 // lazy-load the ticker after first paint to protect Core Web Vitals
 (window.requestIdleCallback||setTimeout)(tape);
 </script>

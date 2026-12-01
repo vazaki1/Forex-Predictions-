@@ -1,0 +1,50 @@
+[
+  {
+    "id": "eurusd-week-ahead",
+    "title": "EUR/USD: the levels that matter this week",
+    "date": "2026-12-01",
+    "category": "Forex",
+    "excerpt": "Where buyers and sellers last stepped in, and what central bank data could change.",
+    "affiliate": false,
+    "art": [
+      "#6d1a2e",
+      "#1a0a10"
+    ],
+    "body": [
+      "Price action in EUR/USD is shaped by rate expectations on both sides of the Atlantic. Start with the daily chart: note the last swing high and low, and treat them as reference points, not promises.",
+      "<!-- EDIT: replace with your own, human-edited analysis. Aim for 600+ words with your own reasoning. -->"
+    ]
+  },
+  {
+    "id": "bitcoin-range",
+    "title": "Bitcoin: reading the range before the breakout",
+    "date": "2026-12-01",
+    "category": "Crypto",
+    "excerpt": "A simple way to frame support, resistance and volume without indicators overload.",
+    "affiliate": false,
+    "art": [
+      "#8a2440",
+      "#0b0b0b"
+    ],
+    "body": [
+      "Ranges tell you where the market is undecided. Mark the highs and lows, watch volume at the edges, and wait for a close outside before reacting.",
+      "<!-- EDIT: add your analysis -->"
+    ]
+  },
+  {
+    "id": "best-forex-brokers",
+    "title": "How to choose a forex broker: costs, regulation, risk",
+    "date": "2026-12-01",
+    "category": "Guides",
+    "excerpt": "A checklist for comparing spreads, licences and withdrawal rules.",
+    "affiliate": true,
+    "art": [
+      "#4a1120",
+      "#6d1a2e"
+    ],
+    "body": [
+      "Compare regulation first, then total cost: spread, commission, overnight financing and withdrawal fees. Check whether the broker is licensed in your country.",
+      "<!-- EDIT: add real pros/cons table and your affiliate links with rel=\"sponsored nofollow\" -->"
+    ]
+  }
+]

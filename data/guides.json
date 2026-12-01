@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Dealing Range Protocol: Bullish Rule Specification",
+    "description": "The bullish rule set in four phases, each opened by an observable event and ended by a strict invalidation level. Includes definitions, a 15-state checklist and the bearish mirror. Entry rules are not covered.",
+    "file": "guides/dealing-range-protocol-bullish-rules.pdf",
+    "pages": 9,
+    "level": "Advanced",
+    "updated": "2026-11-24"
+  }
+]
