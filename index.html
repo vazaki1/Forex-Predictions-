@@ -62,8 +62,8 @@ input,textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--
 footer{border-top:1px solid var(--line);margin-top:48px;padding:32px 0 48px;color:var(--muted);font-size:14px}
 footer nav{margin:0 0 14px;flex-wrap:wrap}
 footer p{max-width:46em}
-.art img{width:100%;height:100%;object-fit:cover;display:block}
-.full{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line);margin:20px 0}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{width:auto;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:var(--r);border:1px solid var(--line)}figcaption{color:var(--muted);font-size:14px;margin-top:8px;text-align:center}
 .guide{display:flex;gap:20px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface);margin-bottom:14px}
 .guide p{color:var(--muted);font-size:15px;margin-top:6px;max-width:44em}
 .guide .btn{flex:none}
@@ -152,7 +152,7 @@ footer p{max-width:46em}
 
 <script>
 var POSTS=[],GUIDES=[],ready=false;
-var PAIRS=[["EURUSD","FX:EURUSD"],["GBPUSD","FX:GBPUSD"],["USDJPY","FX:USDJPY"],["XAUUSD","OANDA:XAUUSD"],["BTCUSD","BITSTAMP:BTCUSD"],["ETHUSD","BITSTAMP:ETHUSD"],["US30","CAPITALCOM:US30"]];
+var PAIRS=[["EURUSD","FX:EURUSD"],["GBPUSD","FX:GBPUSD"],["USDJPY","FX:USDJPY"],["XAUUSD","OANDA:XAUUSD"],["BTCUSD","BITSTAMP:BTCUSD"],["ETHUSD","BITSTAMP:ETHUSD"],["USOIL","TVC:USOIL"],["US30","CAPITALCOM:US30"]];
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(d){try{return new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}catch(e){return d}}
@@ -168,10 +168,15 @@ function tape(){widget($("#tape"),"ticker-tape",{symbols:[{proName:"FX:EURUSD",t
 function chips(){$("#chips").innerHTML=PAIRS.map(function(p){return '<button class="chip" data-s="'+p[1]+'" aria-pressed="'+(p[1]==sym)+'">'+p[0]+'</button>'}).join("")}
 $("#chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;sym=b.dataset.s;chips();chart()};
 $("#q").oninput=function(e){list(e.target.value)};
+function figs(p){return p.images&&p.images.length?p.images:(p.image?[{src:p.image,w:p.imageW,h:p.imageH,alt:p.imageAlt}]:[])}
+function fig(i,p,first){return '<figure'+(i.w>i.h?' class="wide"':'')+'><img src="'+esc(i.src)+'" alt="'+esc(i.alt||p.title)+'" width="'+(i.w||1600)+'" height="'+(i.h||1000)+'" decoding="async"'+(first?' fetchpriority="high"':' loading="lazy"')+'>'+(i.caption?'<figcaption>'+esc(i.caption)+'</figcaption>':'')+'</figure>'}
 function post(id){if(!ready)return;var p=POSTS.filter(function(x){return x.id==id})[0];if(!p)return location.hash="#home";document.title=p.title+" – Forex Predictions";
-var img=p.image?'<img class="full" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.title)+'" width="'+(p.imageW||1600)+'" height="'+(p.imageH||1000)+'" fetchpriority="high" decoding="async">':'<div class="art" style="margin-top:20px">'+art(p.art||["#6d1a2e","#1a0a10"])+'</div>';
+var im=figs(p),used={1:1};
+var hero=im.length?fig(im[0],p,true):'<div class="art" style="margin-top:20px">'+art(p.art||["#6d1a2e","#1a0a10"])+'</div>';
 var acts=(p.pair?'<a class="btn" href="#chart-'+esc(p.pair)+'">Open live chart</a>':'')+(p.pdf?'<a class="btn" href="'+esc(p.pdf)+'" target="_blank" rel="noopener">Read the strategy PDF</a>':'');
-$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+img+(acts?'<div class="actions">'+acts+'</div>':'')+p.body.map(function(x){return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("")+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
+var body=p.body.map(function(x){var m=/^\[image:(\d+)\]$/.exec(x);if(m){var i=im[m[1]-1];if(i&&!used[m[1]]){used[m[1]]=1;return fig(i,p)}return ""}return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("");
+var rest=im.map(function(i,k){return used[k+1]?"":fig(i,p)}).join("");
+$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
 function route(){var h=(location.hash||"#home").slice(1),v=h,pid;
 if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
 else if(h.indexOf("chart-")==0){var s=decodeURIComponent(h.slice(6));if(/^[A-Za-z0-9_.:!-]+$/.test(s)&&s!=sym){sym=s;loaded.m=0}v="markets"}

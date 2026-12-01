@@ -1,5 +1,50 @@
 [
   {
+    "id": "2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high",
+    "title": "WTI crude oil: lows swept, buyers target the range high",
+    "date": "2026-12-01",
+    "category": "Commodities",
+    "excerpt": "Oil has fallen since October, but price has swept the lows, shifted delivery and is back above 83.00. We expect a move higher.",
+    "affiliate": false,
+    "image": "images/2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high.webp",
+    "imageW": 434,
+    "imageH": 782,
+    "imageAlt": "WTI crude oil daily chart with an arrow from the fair value gap up to the internal range high and the fair value gap above it",
+    "images": [
+      {
+        "src": "images/2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high.webp",
+        "w": 434,
+        "h": 782,
+        "alt": "WTI crude oil daily chart with an arrow from the fair value gap up to the internal range high and the fair value gap above it",
+        "caption": "Our idea: price holds the fair value gap and targets the liquidity above."
+      },
+      {
+        "src": "images/2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high-2.webp",
+        "w": 434,
+        "h": 782,
+        "alt": "WTI crude oil daily chart from September to December showing sell-side liquidity taken below the 80.00 low and a change in state of delivery",
+        "caption": "Daily chart: the sell-side liquidity is taken, then price shifts delivery."
+      },
+      {
+        "src": "images/2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high-3.webp",
+        "w": 434,
+        "h": 782,
+        "alt": "Close-up of the WTI crude oil daily chart with the CISD, the internal range high marked with dollar signs and two fair value gaps",
+        "caption": "Close-up: today's reaction inside the fair value gap, with a second gap above."
+      }
+    ],
+    "body": [
+      "WTI crude oil has been bearish since the end of October. Today it is trading back above 83.00, and we think the next move is higher.",
+      "On the daily chart, price dropped to hunt the sell-side liquidity resting below the swing low. That is the swing low that launched the most recent swing high above 105.00. Once those stops were taken, the selling stopped.",
+      "[image:2]",
+      "After the sweep, price printed a change in state of delivery (CISD) and displaced to the upside. This means the sell-off may be over, or at least that price is repricing inside the range instead of trending lower.",
+      "[image:3]",
+      "The close-up shows today's reaction. Price reacted inside the consequent encroachment, the midpoint, of a fair value gap. We are targeting the low-hanging fruit above: the internal range liquidity, marked $$ on the chart. A second fair value gap sits just above it, which adds weight to the idea that price is drawn up there.",
+      "We think oil is bullish. This is one idea, not a guarantee, and it is not financial advice."
+    ],
+    "pair": "TVC:USOIL"
+  },
+  {
     "id": "eurusd-week-ahead",
     "title": "EUR/USD: the levels that matter this week",
     "date": "2026-12-01",
