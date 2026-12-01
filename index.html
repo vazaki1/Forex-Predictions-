@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex Predictions – Live Prices, Charts &amp; Market Analysis</title>
+<meta name="description" content="Free forex and crypto news, live prices and TradingView charts. No sign-up, no clutter.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d1a2e'/><path d='M20 70 40 48 55 60 80 28' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<!-- AdSense: replace ca-pub-XXXXXXXXXXXXXXXX after approval -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<style>
+:root{--bg:#fff;--surface:#f6f2f3;--text:#111;--muted:#5f5559;--line:#e7dfe1;--brand:#6d1a2e;--brand-ink:#fff;--r:14px;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--surface:#161214;--text:#f5f2f3;--muted:#a79ca0;--line:#2a2225;--brand:#b5304f}}
+:root[data-theme=dark]{--bg:#000;--surface:#161214;--text:#f5f2f3;--muted:#a79ca0;--line:#2a2225;--brand:#b5304f}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:56px}
+.logo{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--brand);display:inline-block}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{padding:6px 12px;border-radius:99px;text-decoration:none;font-size:15px;color:var(--muted);white-space:nowrap}
+nav a:hover,nav a.on{color:var(--text);background:var(--surface)}
+button,.btn{font:inherit;cursor:pointer}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--text);width:36px;height:36px;border-radius:50%;flex:none}
+#tape{height:46px;border-bottom:1px solid var(--line);overflow:hidden}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hero{padding:56px 0 36px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:14em}
+h2{font-size:26px;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
+.lead{color:var(--muted);font-size:19px;max-width:34em;margin-top:14px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;padding:10px 20px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:99px;font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chartbox{height:520px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{text-decoration:none;display:block}
+.art{aspect-ratio:16/10;border-radius:var(--r);margin-bottom:12px;position:relative;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.card p{color:var(--muted);font-size:15px;margin-top:4px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:4px}
+section{padding:28px 0}
+.split{display:grid;grid-template-columns:1fr 340px;gap:28px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.ad{min-height:100px;display:grid;place-items:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:var(--r);margin:24px 0}
+input,textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}
+.search{max-width:320px;margin-left:auto}
+.prose{max-width:680px}
+.prose p,.prose li{margin:12px 0}
+.prose h2{margin-top:30px}
+.note{background:var(--surface);border-left:3px solid var(--brand);padding:12px 16px;border-radius:0 12px 12px 0;font-size:15px;color:var(--muted);margin:16px 0}
+.author{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);margin-top:32px;padding-top:20px;font-size:15px;color:var(--muted)}
+.author b{color:var(--text)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer nav{margin:0 0 14px;flex-wrap:wrap}
+footer p{max-width:46em}
+.view{display:none}.view.on{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#home"><i></i>Forex Predictions</a>
+<nav aria-label="Main"><a href="#home" data-r="home">Home</a><a href="#markets" data-r="markets">Charts</a><a href="#news" data-r="news">News</a><a href="#about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
+<button class="icon" id="theme" aria-label="Toggle light and dark mode">◐</button>
+</div><div id="tape"></div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<div class="view" id="v-home">
+<div class="hero"><h1>Forex and crypto, made clear.</h1>
+<p class="lead">Live prices, fast charts and plain-English analysis. Free, with no sign-up.</p>
+<div class="chips" style="margin-top:24px"><a class="btn" href="#markets">Open live charts</a></div></div>
+<section style="padding-top:0"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Latest analysis</h2><input class="search" id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
+<div class="grid" id="posts" style="margin-top:20px"></div></section>
+<div class="ad" aria-label="Advertisement">Ad slot</div>
+</div>
+
+<!-- CHARTS -->
+<div class="view" id="v-markets"><section><h2>Live charts</h2>
+<p class="lead" style="margin:0 0 6px">Pick a market to load its TradingView chart.</p>
+<div class="chips" id="chips"></div>
+<div class="chartbox" id="chart"></div>
+<div class="ad" aria-label="Advertisement">Ad slot</div></section></div>
+
+<!-- NEWS -->
+<div class="view" id="v-news"><section><h2>Market news</h2><div class="split"><div class="panel" style="height:640px" id="newsbox"></div><div class="panel" style="height:640px" id="overview"></div></div></section></div>
+
+<!-- ARTICLE -->
+<div class="view" id="v-post"><section><article class="prose" id="article"></article></section></div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about"><section class="prose"><h1 style="font-size:40px">About us</h1>
+<p>Forex Predictions is an independent publication about currency and crypto markets. We explain what moves prices, show the charts, and say plainly when we do not know.</p>
+<h2>Who runs this site</h2><p><!-- EDIT: add your name, background and years of trading/writing experience --> Written and edited by the site owner, an active market participant. Every article is reviewed by a person before it is published.</p>
+<h2>Why you can trust it</h2><p>We separate facts from opinion, date every article, and disclose how we earn money: advertising and affiliate commissions. See our <a href="#affiliate">affiliate disclosure</a>.</p></section></div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact"><section class="prose"><h1 style="font-size:40px">Contact us</h1>
+<p>Email <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a> or use the form.</p>
+<!-- EDIT: replace the email below. Free form backend: formsubmit.co -->
+<form action="https://formsubmit.co/contact@yourdomain.com" method="POST" style="display:grid;gap:12px;margin-top:18px">
+<input name="name" placeholder="Your name" required aria-label="Name"><input name="email" type="email" placeholder="Email" required aria-label="Email">
+<textarea name="message" rows="5" placeholder="Message" required aria-label="Message"></textarea>
+<input type="hidden" name="_next" value="https://yourdomain.com/#contact"><button class="btn" type="submit" style="justify-self:start">Send message</button></form></section></div>
+
+<!-- PRIVACY -->
+<div class="view" id="v-privacy"><section class="prose"><h1 style="font-size:40px">Privacy policy</h1><p class="meta">Last updated: December 1, 2026</p>
+<p>We do not require accounts. We collect only anonymous usage data needed to run and improve the site, plus what you send us through the contact form.</p>
+<h2>Cookies and advertising</h2>
+<p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the internet.</p>
+<p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are shown a consent banner before personalized ads are served.</p>
+<h2>Third-party content</h2><p>Charts and prices are provided by TradingView, which may set its own cookies. Affiliate links may set tracking cookies at the partner’s site.</p>
+<h2>Your rights</h2><p>You may request access to or deletion of data we hold by emailing contact@yourdomain.com.</p></section></div>
+
+<!-- AFFILIATE -->
+<div class="view" id="v-affiliate"><section class="prose"><h1 style="font-size:40px">Affiliate disclosure</h1>
+<p>Some links on this site are affiliate links. If you sign up or buy through them, we may earn a commission at no extra cost to you.</p>
+<p>Commissions never decide what we write. We only recommend products we would consider using, and we explain their costs and risks.</p></section></div>
+
+<!-- TERMS -->
+<div class="view" id="v-terms"><section class="prose"><h1 style="font-size:40px">Terms &amp; disclaimer</h1>
+<div class="note"><b>Risk warning.</b> Trading forex, CFDs and crypto carries a high risk of loss. Most retail traders lose money. Never trade money you cannot afford to lose.</div>
+<p>Content is for education and general information only. It is not financial, investment or legal advice, and no article is a recommendation to buy or sell. “Predictions” are opinions, not guarantees. Past performance does not indicate future results.</p>
+<p>Prices and charts come from third parties and may be delayed or inaccurate. We are not liable for losses arising from use of this site. By using it you agree to these terms. Content is © Forex Predictions; do not copy without permission.</p></section></div>
+</main>
+
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="#affiliate">Affiliate disclosure</a><a href="#terms">Terms &amp; disclaimer</a></nav>
+<p>© 2026 Forex Predictions. Trading carries a high risk of loss. Content is educational, not financial advice. Some links are affiliate links.</p></div></footer>
+
+<script>
+var POSTS=[
+{id:"eurusd-week-ahead",t:"EUR/USD: the levels that matter this week",d:"Dec 1, 2026",c:"Forex",x:"Where buyers and sellers last stepped in, and what central bank data could change.",a:["#6d1a2e","#1a0a10"],aff:0,
+b:["Price action in EUR/USD is shaped by rate expectations on both sides of the Atlantic. Start with the daily chart: note the last swing high and low, and treat them as reference points, not promises.","<!-- EDIT: replace with your own, human-edited analysis. Aim for 600+ words with your own reasoning. -->"]},
+{id:"bitcoin-range",t:"Bitcoin: reading the range before the breakout",d:"Dec 1, 2026",c:"Crypto",x:"A simple way to frame support, resistance and volume without indicators overload.",a:["#8a2440","#0b0b0b"],aff:0,b:["Ranges tell you where the market is undecided. Mark the highs and lows, watch volume at the edges, and wait for a close outside before reacting.","<!-- EDIT: add your analysis -->"]},
+{id:"best-forex-brokers",t:"How to choose a forex broker: costs, regulation, risk",d:"Dec 1, 2026",c:"Guides",x:"A checklist for comparing spreads, licences and withdrawal rules.",a:["#4a1120","#6d1a2e"],aff:1,b:["Compare regulation first, then total cost: spread, commission, overnight financing and withdrawal fees. Check whether the broker is licensed in your country.","<!-- EDIT: add real pros/cons table and your affiliate links with rel=\"sponsored nofollow\" -->"]}];
+var PAIRS=[["EURUSD","FX:EURUSD"],["GBPUSD","FX:GBPUSD"],["USDJPY","FX:USDJPY"],["XAUUSD","OANDA:XAUUSD"],["BTCUSD","BITSTAMP:BTCUSD"],["ETHUSD","BITSTAMP:ETHUSD"],["US30","CAPITALCOM:US30"]];
+var $=function(s){return document.querySelector(s)};
+function art(a){return '<svg viewBox="0 0 160 100" preserveAspectRatio="none"><defs><linearGradient id="g'+a[0].slice(1)+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a[0]+'"/><stop offset="1" stop-color="'+a[1]+'"/></linearGradient></defs><rect width="160" height="100" fill="url(#g'+a[0].slice(1)+')"/><path d="M0 78 22 62 40 70 62 44 84 54 108 28 130 38 160 12" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'}
+function list(f){f=(f||"").toLowerCase();var h="";POSTS.forEach(function(p){if((p.t+p.x+p.c).toLowerCase().indexOf(f)<0)return;h+='<a class="card" href="#post-'+p.id+'"><div class="art">'+art(p.a)+'</div><div class="meta">'+p.c+' · '+p.d+'</div><h3>'+p.t+'</h3><p>'+p.x+'</p></a>'});$("#posts").innerHTML=h||'<p class="lead">No articles match that search. Try “EUR/USD” or “Bitcoin”.</p>'}
+function widget(el,src,cfg){el.innerHTML="";var w=document.createElement("div");w.className="tradingview-widget-container";w.style.cssText="height:100%;width:100%";var i=document.createElement("div");i.className="tradingview-widget-container__widget";i.style.cssText="height:100%;width:100%";w.appendChild(i);var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-"+src+".js";s.async=true;cfg.colorTheme=dark()?"dark":"light";cfg.isTransparent=true;s.text=JSON.stringify(cfg);w.appendChild(s);el.appendChild(w)}
+function dark(){var t=document.documentElement.dataset.theme;return t?t=="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+var sym="FX:EURUSD",loaded={};
+function chart(){widget($("#chart"),"advanced-chart",{autosize:true,symbol:sym,interval:"60",timezone:"Etc/UTC",style:"1",locale:"en",allow_symbol_change:true,hide_side_toolbar:true,calendar:false,support_host:"https://www.tradingview.com"})}
+function tape(){widget($("#tape"),"ticker-tape",{symbols:[{proName:"FX:EURUSD",title:"EUR/USD"},{proName:"FX:GBPUSD",title:"GBP/USD"},{proName:"FX:USDJPY",title:"USD/JPY"},{proName:"OANDA:XAUUSD",title:"Gold"},{proName:"BITSTAMP:BTCUSD",title:"BTC"},{proName:"BITSTAMP:ETHUSD",title:"ETH"}],showSymbolLogo:false,displayMode:"adaptive",locale:"en"})}
+function chips(){$("#chips").innerHTML=PAIRS.map(function(p){return '<button class="chip" data-s="'+p[1]+'" aria-pressed="'+(p[1]==sym)+'">'+p[0]+'</button>'}).join("")}
+$("#chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;sym=b.dataset.s;chips();chart()};
+$("#q").oninput=function(e){list(e.target.value)};
+function post(id){var p=POSTS.filter(function(x){return x.id==id})[0];if(!p)return location.hash="#home";document.title=p.t+" – Forex Predictions";
+$("#article").innerHTML='<div class="meta">'+p.c+' · '+p.d+'</div><h1 style="font-size:40px">'+p.t+'</h1>'+(p.aff?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+'<div class="art" style="margin-top:20px">'+art(p.a)+'</div>'+p.b.map(function(x){return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("")+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
+function route(){var h=(location.hash||"#home").slice(1),v=h,pid;if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
+if(!$("#v-"+v)){v="home"}
+document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id=="v-"+v)});
+document.querySelectorAll("nav a[data-r]").forEach(function(a){a.classList.toggle("on",a.dataset.r==v)});
+if(v!="post")document.title="Forex Predictions – Live Prices, Charts & Market Analysis";
+if(v=="post")post(pid);
+if(v=="markets"&&!loaded.m){loaded.m=1;chips();chart()}
+if(v=="news"&&!loaded.n){loaded.n=1;widget($("#newsbox"),"timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%",locale:"en"});widget($("#overview"),"market-overview",{tabs:[{title:"Forex",symbols:[{s:"FX:EURUSD"},{s:"FX:GBPUSD"},{s:"FX:USDJPY"},{s:"FX:AUDUSD"}]},{title:"Crypto",symbols:[{s:"BITSTAMP:BTCUSD"},{s:"BITSTAMP:ETHUSD"},{s:"BITSTAMP:XRPUSD"}]}],width:"100%",height:"100%",locale:"en"})}
+scrollTo(0,0)}
+$("#theme").onclick=function(){var n=dark()?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("th",n)}catch(e){}tape();loaded={};if($("#v-markets").classList.contains("on")){chart()}route()};
+try{var s=localStorage.getItem("th");if(s)document.documentElement.dataset.theme=s}catch(e){}
+addEventListener("hashchange",route);list();route();
+// lazy-load the ticker after first paint to protect Core Web Vitals
+(window.requestIdleCallback||setTimeout)(tape);
+</script>
+</body></html>
