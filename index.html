@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:32px 0 48px;colo
 footer nav{margin:0 0 14px;flex-wrap:wrap}
 footer p{max-width:46em}
 .art img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
-figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{width:auto;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:var(--r);border:1px solid var(--line)}figcaption{color:var(--muted);font-size:14px;margin-top:8px;text-align:center}
+figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:var(--r);border:1px solid var(--line)}figcaption{color:var(--muted);font-size:14px;margin-top:8px;text-align:center}
 .guide{display:flex;gap:20px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface);margin-bottom:14px}
 .guide p{color:var(--muted);font-size:15px;margin-top:6px;max-width:44em}
 .guide .btn{flex:none}
@@ -82,6 +82,28 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{wi
 .lv span{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
 .lv .inv span{color:var(--down)}
 .fine{font-size:13px;color:var(--muted)}
+.ntabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px 0 20px}
+.ntabs a{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:99px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ntabs a[aria-current=page]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ntabs a[hidden]{display:none}
+.ntab{display:none}.ntab.on{display:block}
+main{min-height:100vh}
+body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.ready) #v-learn section,body:not(.ready) #v-post section{visibility:hidden}
+.ntab .prose{margin-bottom:16px}.ntab .prose p{margin:10px 0}
+.cotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:14px 0}
+.cot{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px;display:flex;flex-direction:column}
+.cot h3{font-size:17px}
+.net{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:6px}
+.chg{font-size:14px;color:var(--muted)}
+.spark{width:100%;height:56px;display:block;margin:12px 0 4px;overflow:visible}
+.rng{height:6px;border-radius:99px;background:var(--line);position:relative;margin:12px 6px 6px}
+.rng i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--brand);transform:translateX(-50%)}
+.rl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.cot .btn{align-self:flex-start;margin-top:auto;padding:6px 14px;font-size:14px}.cot p.chg:last-of-type{margin-bottom:12px}
+.yt{aspect-ratio:16/9;border-radius:var(--r);background:#111;display:grid;place-items:center;margin:16px 0;overflow:hidden}
+.yt iframe{width:100%;height:100%;border:0}
+.mlist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:12px 0}
+.mlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;background:var(--surface)}
 .prose ul{padding-left:22px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
 .cbtn{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
@@ -137,7 +159,27 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{wi
 <div class="ad" aria-label="Advertisement">Ad slot</div></section></div>
 
 <!-- NEWS -->
-<div class="view" id="v-news"><section><h2>Market news</h2><div class="split"><div class="panel" style="height:640px" id="newsbox"></div><div class="panel" style="height:640px" id="overview"></div></div></section></div>
+<div class="view" id="v-news"><section><h2>Market news and tools</h2>
+<div id="outlook"></div>
+<div class="ntabs" role="group" aria-label="News sections"><a data-t="headlines" href="#news">Headlines</a><a data-t="calendar" href="#news-calendar">Calendar</a><a data-t="cot" id="tab-cot" href="#news-cot" hidden>Positioning</a><a data-t="fed" href="#news-fed">Fed</a><a data-t="heat" href="#news-heat">Heatmaps</a></div>
+
+<div class="ntab on" id="nt-headlines"><div class="split"><div class="panel" style="height:640px" id="newsbox"></div><div class="panel" style="height:640px" id="overview"></div></div></div>
+
+<div class="ntab" id="nt-calendar"><div class="prose"><p>Scheduled releases such as US inflation, jobs data and central bank decisions can move currencies, gold and oil within seconds. Check the calendar before you hold a trade through a release, and expect wider spreads and sudden price jumps around it.</p></div>
+<div class="panel" style="height:620px" id="calbox"></div><p class="fine" style="margin-top:10px">Calendar by TradingView. Educational only. Read our <a href="#disclaimer">financial disclaimer</a>.</p></div>
+
+<div class="ntab" id="nt-cot"><div class="prose"><h3>How to read this</h3>
+<p>The Commitments of Traders (COT) report from the US Commodity Futures Trading Commission (CFTC) shows how traders are positioned in futures. It is released on Fridays at 3:30 p.m. Eastern and covers positions as of the Tuesday before, so it is already a few days old when you see it.</p>
+<p>We show large speculators, called non-commercial traders in the report. They are mostly funds trading for profit. Net position is their long contracts minus their short contracts, so a net long means they hold more longs than shorts.</p>
+<p>Use it as context, not a signal. Crowded positions can unwind, but they can also stay crowded for months.</p></div>
+<div id="cotbox"></div><p class="fine">Source: CFTC Commitments of Traders, Legacy report, futures only. Positions are in futures contracts. Educational only. Read our <a href="#disclaimer">financial disclaimer</a>.</p></div>
+
+<div class="ntab" id="nt-fed"><div class="prose"><p>The Federal Open Market Committee (FOMC) sets US interest rates. Its decisions move the dollar, gold and oil, so meeting days are some of the busiest for traders. Everything below links to the official Federal Reserve sources.</p></div><div id="fedbox"></div><p class="fine" style="margin-top:14px">Educational only. Read our <a href="#disclaimer">financial disclaimer</a>.</p></div>
+
+<div class="ntab" id="nt-heat"><div class="prose"><p>Heatmaps show at a glance which currencies or coins have been strongest or weakest. Use them to see whether a move is broad, with many markets agreeing, or limited to one pair.</p></div>
+<h3 style="margin:6px 0 10px">Forex</h3><div class="panel" style="height:420px" id="fxheat"></div>
+<h3 style="margin:22px 0 10px">Crypto</h3><div class="panel" style="height:480px" id="cryptoheat"></div><p class="fine" style="margin-top:10px">Heatmaps by TradingView. Educational only.</p></div>
+</section></div>
 
 <!-- ARTICLE -->
 <div class="view" id="v-post"><section><article class="prose" id="article"></article></section></div>
@@ -184,7 +226,7 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{wi
 <h2>Cookies and advertising</h2>
 <p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the internet.</p>
 <p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are shown a consent banner before personalized ads are served.</p>
-<h2>Third-party content</h2><p>Charts and prices are provided by TradingView, which may set its own cookies. Affiliate links may set tracking cookies at the partner’s site.</p>
+<h2>Third-party content</h2><p>Charts and prices are provided by TradingView, which may set its own cookies. The calendar and heatmaps on the News page load only when you open those tabs. On Federal Reserve meeting days we may show an official Fed video from YouTube. It loads only after you press play, in YouTube’s privacy-enhanced mode, and may set Google cookies. Positioning data comes from the CFTC and is stored on our own server, so your visit is not sent to the CFTC. Affiliate links may set tracking cookies at the partner’s site.</p>
 <h2>Your rights</h2><p>You may ask to see or delete the data we hold about you by emailing <a href="mailto:debtcoin1@gmail.com">debtcoin1@gmail.com</a>.</p></section></div>
 
 <!-- AFFILIATE -->
@@ -279,8 +321,9 @@ var acts=(p.pair?'<a class="btn" href="#chart-'+esc(p.pair)+'">Open live chart</
 var body=p.body.map(function(x){var m=/^\[image:(\d+)\]$/.exec(x);if(m){var i=im[m[1]-1];if(i&&!used[m[1]]){used[m[1]]=1;return fig(i,p)}return ""}return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("");
 var rest=im.map(function(i,k){return used[k+1]?"":fig(i,p)}).join("");
 $("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice. <a href="#disclaimer">Read the full disclaimer</a>.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
-function route(){var h=(location.hash||"#home").slice(1),v=h,pid;
+function route(){var h=(location.hash||"#home").slice(1),v=h,pid,tab="headlines";
 if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
+else if(h.indexOf("news-")==0){tab=h.slice(5);v="news"}
 else if(h.indexOf("chart-")==0){var s=decodeURIComponent(h.slice(6));if(/^[A-Za-z0-9_.:!-]+$/.test(s)&&s!=sym){sym=s;loaded.m=0}v="markets"}
 if(!$("#v-"+v)){v="home"}
 document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id=="v-"+v)});
@@ -288,7 +331,7 @@ document.querySelectorAll("nav a[data-r]").forEach(function(a){a.classList.toggl
 if(v!="post")document.title="Forex Predictions – Live Prices, Charts & Market Analysis";
 if(v=="post")post(pid);
 if(v=="markets"&&!loaded.m){loaded.m=1;chips();chart()}
-if(v=="news"&&!loaded.n){loaded.n=1;widget($("#newsbox"),"timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%",locale:"en"});widget($("#overview"),"market-overview",{tabs:[{title:"Forex",symbols:[{s:"FX:EURUSD"},{s:"FX:GBPUSD"},{s:"FX:USDJPY"},{s:"FX:AUDUSD"}]},{title:"Crypto",symbols:[{s:"BITSTAMP:BTCUSD"},{s:"BITSTAMP:ETHUSD"},{s:"BITSTAMP:XRPUSD"}]}],width:"100%",height:"100%",locale:"en"})}
+if(v=="news")newsTab(tab);
 scrollTo(0,0)}
 $("#theme").onclick=function(){var n=dark()?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("th",n)}catch(e){}tape();loaded={};if($("#v-markets").classList.contains("on")){chart()}route()};
 try{var s=localStorage.getItem("th");if(s)document.documentElement.dataset.theme=s}catch(e){}
@@ -318,10 +361,54 @@ if(k=="Enter"){e.preventDefault();var q=this.value.trim();if(!q)return;if(!hits.
 pick(act<0?0:act)}};
 $("#cs-list").onmousedown=function(e){var li=e.target.closest("li");if(li){e.preventDefault();pick(+li.dataset.i)}};
 document.addEventListener("click",function(e){if(!e.target.closest(".csearch"))closeList()});
-function start(){ready=true;list();learn();trades();route()}
+var TABS=["headlines","calendar","cot","fed","heat"];
+function newsTab(t){
+if(TABS.indexOf(t)<0||(t=="cot"&&$("#tab-cot").hidden))t="headlines";
+document.querySelectorAll(".ntab").forEach(function(e){e.classList.toggle("on",e.id=="nt-"+t)});
+document.querySelectorAll(".ntabs a").forEach(function(a){if(a.dataset.t==t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+if(t=="headlines"&&!loaded.n){loaded.n=1;widget($("#newsbox"),"timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%",locale:"en"});widget($("#overview"),"market-overview",{tabs:[{title:"Forex",symbols:[{s:"FX:EURUSD"},{s:"FX:GBPUSD"},{s:"FX:USDJPY"},{s:"FX:AUDUSD"}]},{title:"Crypto",symbols:[{s:"BITSTAMP:BTCUSD"},{s:"BITSTAMP:ETHUSD"},{s:"BITSTAMP:XRPUSD"}]}],width:"100%",height:"100%",locale:"en"})}
+if(t=="calendar"&&!loaded.c){loaded.c=1;widget($("#calbox"),"events",{width:"100%",height:"100%",locale:"en",importanceFilter:"-1,0,1",countryFilter:"us,eu,gb,jp,au,ca,ch,nz,cn"})}
+if(t=="heat"&&!loaded.h){loaded.h=1;widget($("#fxheat"),"forex-heat-map",{width:"100%",height:"100%",currencies:["EUR","USD","JPY","GBP","CHF","AUD","CAD","NZD"],locale:"en"});widget($("#cryptoheat"),"crypto-coins-heatmap",{dataSource:"Crypto",blockSize:"market_cap_calc",blockColor:"change",locale:"en",symbolUrl:"",hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:"100%",height:"100%"})}
+if(t=="cot")cotView();
+if(t=="fed")fedView()}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function rangeFmt(s,e){var a=new Date(s+"T00:00:00Z"),b=new Date(e+"T00:00:00Z"),y=b.getUTCFullYear();return a.getUTCMonth()==b.getUTCMonth()?MON[a.getUTCMonth()]+" "+a.getUTCDate()+"–"+b.getUTCDate()+", "+y:MON[a.getUTCMonth()]+" "+a.getUTCDate()+" – "+MON[b.getUTCMonth()]+" "+b.getUTCDate()+", "+y}
+function nfmt(n){return(n<0?"−":"")+Math.abs(n).toLocaleString("en-US")}
+function sgn(n){return(n>0?"+":n<0?"−":"")+Math.abs(n).toLocaleString("en-US")}
+var COT=null,FED=null,OUTLOOK=null;
+function cotCard(m){var hs=m.history||[];if(hs.length<2)return"";
+var n=hs.map(function(r){return r[1]-r[2]}),last=n[n.length-1],prev=n[n.length-2],mn=Math.min.apply(null,n),mx=Math.max.apply(null,n),span=(mx-mn)||1,pos=(last-mn)/span,d=last-prev;
+var Y=function(v){return(46-(v-mn)/span*44).toFixed(1)};
+var pts=n.map(function(v,i){return(i/(n.length-1)*200).toFixed(1)+","+Y(v)}).join(" ");
+var zero=(mn<0&&mx>0)?'<line x1="0" x2="200" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>':"";
+var per=n.length>=50?"the last year":"the last "+n.length+" weeks";
+var where=pos>=.9?"near the top of its range over "+per:pos<=.1?"near the bottom of its range over "+per:"within its range over "+per;
+var side=last>=0?"net long":"net short";
+return '<div class="cot"><h3>'+esc(m.name)+'</h3><div class="net">'+nfmt(last)+'</div><div class="chg">'+side+' · '+(d==0?"unchanged":sgn(d)+" vs last week")+'</div>'
++'<svg class="spark" viewBox="0 0 200 48" preserveAspectRatio="none" role="img" aria-label="Net position of large speculators over '+per+'">'+zero+'<polyline points="'+pts+'" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'
++'<div class="rng"><i style="left:'+(pos*100).toFixed(0)+'%"></i></div><div class="rl"><span>Low '+nfmt(mn)+'</span><span>High '+nfmt(mx)+'</span></div>'
++'<p class="chg" style="margin-top:10px">Large speculators are '+side+' '+Math.abs(last).toLocaleString("en-US")+' contracts, '+where+'.'+(m.note?' '+esc(m.note):'')+'</p>'
++(m.tv?'<a class="btn alt" href="#chart-'+esc(m.tv)+'">Open chart</a>':'')+'</div>'}
+function cotView(){var box=$("#cotbox");if(!COT||!COT.markets||!COT.markets.length){box.innerHTML="";return}
+var stale=(Date.now()-Date.parse(COT.updated+"T00:00:00Z"))/864e5>14;
+box.innerHTML=(stale?'<div class="note">This data may be out of date. The latest report we have is from '+fmt(COT.updated)+'.</div>':'<p class="fine">Latest report: positions as of '+fmt(COT.updated)+'.</p>')+'<div class="cotgrid">'+COT.markets.map(cotCard).join("")+'</div>'}
+function ext(u,t,c){return'<a class="btn '+(c||"alt")+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>'}
+function fedView(){var f=FED,box=$("#fedbox");if(!f){box.innerHTML="";return}
+var t=new Date().toISOString().slice(0,10),up=(f.meetings||[]).filter(function(m){return m.end>=t}),nx=up[0],o="",L=f.links||{},l=f.latest;
+if(nx){var days=Math.round((Date.parse(nx.start+"T00:00:00Z")-Date.parse(t+"T00:00:00Z"))/864e5);
+o+='<div class="tod"><div class="tag">Next FOMC meeting</div><div class="titlerow"><h2>'+rangeFmt(nx.start,nx.end)+'</h2><span class="tag">'+(days>0?"in "+days+(days==1?" day":" days"):"under way now")+'</span></div><p class="fine" style="margin-top:8px">'+(nx.sep?"This meeting includes new economic projections, including the dot plot. ":"")+'The rate decision is announced on the second day.</p></div>'}
+if(f.streamId&&/^[\w-]{6,20}$/.test(f.streamId))o+='<div class="yt" id="yt" data-id="'+f.streamId+'"><button class="btn" id="ytgo" type="button">Watch the Fed live</button></div>';
+if(l)o+='<h3 style="margin:24px 0 4px">Latest meeting: '+esc(l.label)+'</h3><div class="actions">'+(l.statement?ext(l.statement,"Statement"):"")+(l.pressConference?ext(l.pressConference,"Press conference"):"")+(l.minutes?ext(l.minutes,"Minutes"):"")+'</div>';
+o+='<h3 style="margin:24px 0 4px">Official sources</h3><div class="actions">'+(L.calendar?ext(L.calendar,"All meetings and minutes"):"")+(L.live?ext(L.live,"Live broadcasts"):"")+(L.youtube?ext(L.youtube,"Fed on YouTube"):"")+'</div>';
+if(L.fedwatch)o+='<h3 style="margin:24px 0 4px">Rate expectations</h3><div class="prose"><p>CME FedWatch shows the odds the market is pricing for the next rate move, based on Fed funds futures. It is CME’s own tool and opens on their website.</p></div><div class="actions">'+ext(L.fedwatch,"Open CME FedWatch")+'</div>';
+if(up.length)o+='<h3 style="margin:24px 0 4px">Upcoming meetings</h3><ul class="mlist">'+up.slice(0,8).map(function(m){return"<li>"+rangeFmt(m.start,m.end)+"</li>"}).join("")+'</ul><p class="fine">Dates after the next meeting are tentative until the Fed confirms them.</p>';
+box.innerHTML=o}
+$("#fedbox").onclick=function(e){var b=e.target.closest("#ytgo");if(!b)return;var w=b.parentNode;w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+w.dataset.id+'?autoplay=1" title="Federal Reserve video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'};
+function outlook(){var o=OUTLOOK,b=$("#outlook");if(!o||!o.title){b.innerHTML="";return}b.innerHTML='<div class="tod" style="margin-bottom:18px"><div class="tag">Week ahead'+(o.date?" · "+fmt(o.date):"")+'</div><h3 style="margin:6px 0 8px">'+esc(o.title)+'</h3>'+(o.body||[]).map(function(x){return'<p style="margin:8px 0">'+esc(x)+'</p>'}).join("")+'</div>'}
+function start(){ready=true;list();learn();trades();outlook();$("#tab-cot").hidden=!(COT&&COT.markets&&COT.markets.length);route();document.body.classList.add("ready")}
 route();
-Promise.all([fetch("data/posts.json").then(function(r){return r.json()}),fetch("data/guides.json").then(function(r){return r.json()}),fetch("data/trades.json").then(function(r){return r.json()}).catch(function(){return TRADES})])
-.then(function(d){POSTS=d[0];GUIDES=d[1];TRADES=d[2]||TRADES;start()})
+Promise.all([fetch("data/posts.json").then(function(r){return r.json()}),fetch("data/guides.json").then(function(r){return r.json()}),fetch("data/trades.json").then(function(r){return r.json()}).catch(function(){return TRADES}),fetch("data/cot.json").then(function(r){return r.json()}).catch(function(){return null}),fetch("data/fed.json").then(function(r){return r.json()}).catch(function(){return null}),fetch("data/outlook.json").then(function(r){return r.json()}).catch(function(){return null})])
+.then(function(d){POSTS=d[0];GUIDES=d[1];TRADES=d[2]||TRADES;COT=d[3];FED=d[4];OUTLOOK=d[5];start()})
 .catch(function(){$("#posts").innerHTML='<p class="lead">Articles could not be loaded. Refresh the page to try again.</p>';start()});
 addEventListener("hashchange",route);
 // lazy-load the ticker after first paint to protect Core Web Vitals

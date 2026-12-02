@@ -27,6 +27,19 @@ Options: `--category Crypto`, `--date 2026-12-02`, `--affiliate` (adds the discl
 - Record the result: `python3 tools/add_trade.py status <trade-id> hit` (or `stopped`). Record losses too.
 - The Featured trades section stays hidden until the first trade is added.
 
+## News page tools
+
+- **Calendar and Heatmaps:** TradingView widgets, loaded only when the tab is opened.
+- **Positioning (COT):** `data/cot.json` is refreshed automatically every Friday evening by
+  `.github/workflows/cot.yml` (it runs `tools/update_cot.py`). Run it once by hand after the first deploy:
+  GitHub, Actions tab, "Update COT data", Run workflow. The Positioning tab stays hidden until the file exists.
+  If the job ever fails, open the run and read the WARNING lines; they name the market or field that changed.
+- **Fed:** meeting dates and links live in `data/fed.json`. After each FOMC meeting, update `latest` with the new
+  statement, press conference and minutes links. On meeting day, put the YouTube video id of the official Fed
+  stream in `streamId` to show a click-to-play video (it does not load until pressed).
+- **Week ahead note:** put `{"date": "2026-12-07", "title": "...", "body": ["paragraph", "paragraph"]}` in
+  `data/outlook.json` to show your own weekly note at the top of the News page. An empty `{}` hides it.
+
 ## Add a strategy PDF
 
 1. Put the file in `guides/`.
