@@ -82,6 +82,14 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{wi
 .lv span{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
 .lv .inv span{color:var(--down)}
 .fine{font-size:13px;color:var(--muted)}
+.prose ul{padding-left:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.cbtn{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.cbtn:hover{border-color:var(--muted)}
+.cbtn svg{width:20px;height:20px;flex:none}
+.cbtn.mail svg{color:#ea4335}.cbtn.wa svg{color:#25a244}
+.details{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:6px 18px;margin:18px 0;font-size:16px}
+.details p{margin:12px 0}.details b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
 .sechead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sechead h2{margin:0}
 .trow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
 .tmain{flex:1 1 160px;min-width:0}.tmain b{display:block}
@@ -142,27 +150,42 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{wi
 
 <!-- ABOUT -->
 <div class="view" id="v-about"><section class="prose"><h1 style="font-size:40px">About us</h1>
-<p>Forex Predictions is an independent publication about currency and crypto markets. We explain what moves prices, show the charts, and say plainly when we do not know.</p>
-<h2>Who runs this site</h2><p><!-- EDIT: add your name, background and years of trading/writing experience --> Written and edited by the site owner, an active market participant. Every article is reviewed by a person before it is published.</p>
-<h2>Why you can trust it</h2><p>We separate facts from opinion, date every article, and disclose how we earn money: advertising and affiliate commissions. See our <a href="#affiliate">affiliate disclosure</a>.</p></section></div>
+<p>Forex Predictions is a free market-analysis website for forex, commodities and crypto traders. It is published by <b>Raevpep Nyombi Kin Investment LTD</b>, an investment consultancy based in Masaka, Uganda.</p>
+<h2>What we do</h2>
+<p>Raevpep Nyombi Kin Investment LTD provides:</p>
+<ul><li><b>Investment consultancy services</b> for individuals and businesses.</li><li><b>Capital acquisition</b>, helping businesses prepare to raise funds.</li><li><b>Mergers and acquisitions (M&amp;A)</b> advisory.</li><li><b>Venture capital</b> activity and support for early-stage businesses.</li></ul>
+<p>This website is where we share our market analysis in public. It is separate from our consultancy work. See the <a href="#disclaimer">financial disclaimer</a> for what that means for you.</p>
+<h2>What you will find here</h2>
+<p>Daily chart analysis with the reasoning shown, a trade of the day, intraday ideas, live prices and charts, and free strategy guides in PDF. Every trade idea states the point where it is wrong, so you can judge the risk for yourself.</p>
+<h2>Why you can trust it</h2>
+<p>We separate facts from opinion and date every article. We disclose how we earn money: advertising and affiliate commissions. See our <a href="#affiliate">affiliate disclosure</a>. Our analysis is opinion, and we say plainly when a view can fail.</p>
+<h2>Company details</h2>
+<div class="details"><p><b>Company</b>Raevpep Nyombi Kin Investment LTD</p><p><b>Address</b>P.O. Box 221366, Masaka, Uganda</p><p><b>Company email</b><a href="mailto:raevpepnyombikin@gmail.com">raevpepnyombikin@gmail.com</a></p><p><b>Website enquiries</b><a href="mailto:debtcoin1@gmail.com">debtcoin1@gmail.com</a></p><p><b>WhatsApp</b><a href="https://wa.me/256781001547?text=Hello%2C%20I%20am%20writing%20from%20the%20Forex%20Predictions%20website." target="_blank" rel="noopener">+256 781 001 547</a></p><!-- EDIT: add your company registration number and any licence details here --></div>
+<div class="cta"><a class="cbtn mail" href="mailto:debtcoin1@gmail.com?subject=Message%20from%20the%20Forex%20Predictions%20website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>Email us on Gmail</a><a class="cbtn wa" href="https://wa.me/256781001547?text=Hello%2C%20I%20am%20writing%20from%20the%20Forex%20Predictions%20website." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>Chat on WhatsApp</a></div></section></div>
 
 <!-- CONTACT -->
 <div class="view" id="v-contact"><section class="prose"><h1 style="font-size:40px">Contact us</h1>
-<p>Email <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a> or use the form.</p>
-<!-- EDIT: replace the email below. Free form backend: formsubmit.co -->
-<form action="https://formsubmit.co/contact@yourdomain.com" method="POST" style="display:grid;gap:12px;margin-top:18px">
-<input name="name" placeholder="Your name" required aria-label="Name"><input name="email" type="email" placeholder="Email" required aria-label="Email">
+<p>Questions about an article, a correction, or our consultancy services? Reach us the way that suits you. We reply as soon as we can.</p>
+<div class="cta"><a class="cbtn mail" href="mailto:debtcoin1@gmail.com?subject=Message%20from%20the%20Forex%20Predictions%20website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>Email us on Gmail</a><a class="cbtn wa" href="https://wa.me/256781001547?text=Hello%2C%20I%20am%20writing%20from%20the%20Forex%20Predictions%20website." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>Chat on WhatsApp</a></div>
+<div class="details"><p><b>Email</b><a href="mailto:debtcoin1@gmail.com?subject=Message%20from%20the%20Forex%20Predictions%20website">debtcoin1@gmail.com</a></p><p><b>WhatsApp</b><a href="https://wa.me/256781001547?text=Hello%2C%20I%20am%20writing%20from%20the%20Forex%20Predictions%20website." target="_blank" rel="noopener">+256 781 001 547</a></p><p><b>Post</b>Raevpep Nyombi Kin Investment LTD, P.O. Box 221366, Masaka, Uganda</p></div>
+<h2>Send a message</h2>
+<form action="https://formsubmit.co/debtcoin1@gmail.com" method="POST" style="display:grid;gap:12px;margin-top:14px">
+<input name="name" placeholder="Your name" required aria-label="Name"><input name="email" type="email" placeholder="Your email" required aria-label="Your email">
 <textarea name="message" rows="5" placeholder="Message" required aria-label="Message"></textarea>
-<input type="hidden" name="_next" value="https://yourdomain.com/#contact"><button class="btn" type="submit" style="justify-self:start">Send message</button></form></section></div>
+<input type="hidden" name="_subject" value="New message from Forex Predictions"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit" style="justify-self:start">Send message</button></form>
+<p class="fine" style="margin-top:14px">We cannot give personal investment advice by email or WhatsApp. See the <a href="#disclaimer">financial disclaimer</a>.</p></section></div>
 
 <!-- PRIVACY -->
-<div class="view" id="v-privacy"><section class="prose"><h1 style="font-size:40px">Privacy policy</h1><p class="meta">Last updated: December 1, 2026</p>
-<p>We do not require accounts. We collect only anonymous usage data needed to run and improve the site, plus what you send us through the contact form.</p>
+<div class="view" id="v-privacy"><section class="prose"><h1 style="font-size:40px">Privacy policy</h1><p class="meta">Last updated: December 2, 2026</p>
+<p>This website is run by Raevpep Nyombi Kin Investment LTD, P.O. Box 221366, Masaka, Uganda. We do not require accounts. We collect only anonymous usage data needed to run and improve the site, plus what you send us.</p>
+<h2>When you contact us</h2>
+<p>If you write to us by email, WhatsApp or the contact form, we receive your name, contact details and message. We use them only to reply and to keep a record of the conversation. We do not sell them. The contact form is delivered by FormSubmit, and WhatsApp messages are handled by WhatsApp under its own privacy policy.</p>
 <h2>Cookies and advertising</h2>
 <p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the internet.</p>
 <p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are shown a consent banner before personalized ads are served.</p>
 <h2>Third-party content</h2><p>Charts and prices are provided by TradingView, which may set its own cookies. Affiliate links may set tracking cookies at the partner’s site.</p>
-<h2>Your rights</h2><p>You may request access to or deletion of data we hold by emailing contact@yourdomain.com.</p></section></div>
+<h2>Your rights</h2><p>You may ask to see or delete the data we hold about you by emailing <a href="mailto:debtcoin1@gmail.com">debtcoin1@gmail.com</a>.</p></section></div>
 
 <!-- AFFILIATE -->
 <div class="view" id="v-affiliate"><section class="prose"><h1 style="font-size:40px">Affiliate disclosure</h1>
@@ -170,15 +193,64 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{wi
 <p>Commissions never decide what we write. We only recommend products we would consider using, and we explain their costs and risks.</p></section></div>
 
 <!-- TERMS -->
-<div class="view" id="v-terms"><section class="prose"><h1 style="font-size:40px">Terms &amp; disclaimer</h1>
-<div class="note"><b>Risk warning.</b> Trading forex, CFDs and crypto carries a high risk of loss. Most retail traders lose money. Never trade money you cannot afford to lose.</div>
-<p>Content is for education and general information only. It is not financial, investment or legal advice, and no article is a recommendation to buy or sell. “Predictions” are opinions, not guarantees. Past performance does not indicate future results.</p>
-<p>Prices and charts come from third parties and may be delayed or inaccurate. We are not liable for losses arising from use of this site. By using it you agree to these terms. Content is © Forex Predictions; do not copy without permission.</p></section></div>
+<div class="view" id="v-terms"><section class="prose"><h1 style="font-size:40px">Terms of use</h1><p class="meta">Last updated: December 2, 2026</p>
+<div class="note"><b>Risk warning.</b> Trading forex, CFDs, commodities and crypto carries a high risk of loss. Most retail traders lose money. Never trade money you cannot afford to lose. Read the full <a href="#disclaimer">financial disclaimer</a>.</div>
+<p>By using this website you agree to these terms and to the <a href="#disclaimer">financial disclaimer</a>. Content is for education and general information only. It is not financial, investment, tax or legal advice, and no article is a recommendation to buy or sell.</p>
+<p>Prices and charts come from third parties and may be delayed or inaccurate. We are not liable for losses arising from use of this site. Content is © Forex Predictions and Raevpep Nyombi Kin Investment LTD. Do not copy or republish it without written permission. You may share links to our pages.</p></section></div>
+
+<!-- DISCLAIMER -->
+<div class="view" id="v-disclaimer"><section class="prose"><h1 style="font-size:40px">Financial disclaimer</h1><p class="meta">Last updated: December 2, 2026</p>
+<div class="note"><b>In short.</b> Everything on this website is general information and education. It is not personal financial advice, and you should not buy or sell anything only because of what you read here. Trading can lose you all the money you put in, and sometimes more.</div>
+
+<h2>1. No financial advice</h2>
+<p>Forex Predictions, published by Raevpep Nyombi Kin Investment LTD (“we”, “us”), provides general market commentary, charts and strategy education. We do not know your finances, goals, experience or tolerance for risk. So nothing here is personal advice or a personal recommendation.</p>
+<p>Reading this website, emailing us, messaging us on WhatsApp or using the contact form does not create an adviser and client relationship.</p>
+
+<h2>2. Not an offer</h2>
+<p>Nothing here is an offer, a solicitation or an invitation to buy or sell any currency, CFD, commodity, crypto asset, security or other instrument. It is also not an invitation to invest in any business or fund.</p>
+
+<h2>3. Predictions, trade ideas and the trade of the day</h2>
+<p>Our predictions, the trade of the day and featured trades are opinions. They are based on how we read a chart at the time of publication. Markets change quickly, and we may not update an idea after it is published.</p>
+<ul><li>Buy zones, targets and invalidation levels show how an idea could be framed. They are not instructions or signals to copy.</li><li>Price may reach the invalidation level, jump past it, or move away without reaching the buy zone or the target.</li><li>No prediction is guaranteed, and a clearly stated reason does not make it correct.</li></ul>
+
+<h2>4. Risk of loss</h2>
+<ul><li><b>Leverage.</b> Forex and CFDs use borrowed exposure. Small price moves can cause large losses, and depending on your broker you may lose more than you deposited.</li><li><b>Gaps and slippage.</b> Prices can jump around news, so stop orders may fill at a worse price than you set. Spreads, commissions and overnight financing also cost money.</li><li><b>Commodities.</b> Oil, gold and similar markets react sharply to politics, supply news and economic data.</li><li><b>Crypto assets.</b> Prices are highly volatile, regulation varies, and you can lose the full amount. Exchanges and wallets can also fail or be hacked.</li><li><b>Most traders lose.</b> Many brokers are required by regulators to disclose that most retail accounts lose money.</li></ul>
+
+<h2>5. Past performance and results</h2>
+<p>Past performance does not indicate future results. Charts, annotations and examples may be marked with hindsight. Results we show, such as ideas that hit target or were stopped out, are a limited record. They do not show what you would have earned, because of timing, costs, execution and risk management.</p>
+
+<h2>6. Strategy education</h2>
+<p>Our strategy guides and PDFs explain a method. They are educational and often cover only part of a trading approach. Any method can lose. Test what you learn on a demo account before risking real money.</p>
+
+<h2>7. Your responsibility</h2>
+<ul><li>Do your own research and make your own decisions.</li><li>Think about your goals, income and experience before you trade.</li><li>Only risk money you can afford to lose, and never borrow to trade.</li><li>Speak to a licensed financial adviser, tax adviser or lawyer in your own country before acting.</li></ul>
+<p>You are solely responsible for your decisions and their results.</p>
+
+<h2>8. Accuracy and third-party information</h2>
+<p>Prices, charts and news come from third parties such as TradingView. They may be delayed, incomplete or wrong. We try to be accurate, but we do not promise that the content is complete, current or free of errors. Links to other websites are not endorsements, and we are not responsible for their content.</p>
+
+<h2>9. Regulation and where you live</h2>
+<p>Content on this website is general information. It is not regulated investment advice in any country. Forex, CFDs and crypto products may be restricted or banned where you live, so check your local laws and your broker’s licence before you trade. Nothing here is directed at people in any place where publishing it would be unlawful.</p>
+<!-- EDIT: if the company holds any licence or registration, state the regulator and number here -->
+
+<h2>10. Our consultancy services</h2>
+<p>Raevpep Nyombi Kin Investment LTD separately offers investment consultancy, capital acquisition, M&amp;A and venture capital services. This website is not part of those services. Consultancy work happens only under a written agreement that we agree with you.</p>
+<p>General comments here on deals, valuations or fundraising are not legal, tax, accounting or investment advice. We do not promise any funding, deal or return. Venture capital and private investments are high risk, can be hard to sell, and can lose their entire value.</p>
+
+<h2>11. Compensation and conflicts of interest</h2>
+<p>We earn money from advertising and affiliate commissions. See the <a href="#affiliate">affiliate disclosure</a>. People connected with this website may hold positions in the markets we discuss, and may trade differently from the ideas we publish.</p>
+
+<h2>12. Limit of liability</h2>
+<p>To the fullest extent the law allows, we are not liable for any loss or damage, whether direct, indirect or consequential, including lost profits, from using this website or relying on it. Nothing in this disclaimer excludes liability that cannot be excluded by law.</p>
+
+<h2>13. Changes and questions</h2>
+<p>We may update this disclaimer at any time, and the date above shows the latest version. Questions? Email <a href="mailto:debtcoin1@gmail.com">debtcoin1@gmail.com</a>.</p></section></div>
 </main>
 
 <footer><div class="wrap">
-<nav aria-label="Footer"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="#affiliate">Affiliate disclosure</a><a href="#terms">Terms &amp; disclaimer</a></nav>
-<p>© 2026 Forex Predictions. Trading carries a high risk of loss. Content is educational, not financial advice. Some links are affiliate links.</p></div></footer>
+<nav aria-label="Footer"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="#affiliate">Affiliate disclosure</a><a href="#terms">Terms of use</a><a href="#disclaimer">Financial disclaimer</a><a href="mailto:debtcoin1@gmail.com?subject=Message%20from%20the%20Forex%20Predictions%20website">Email</a><a href="https://wa.me/256781001547?text=Hello%2C%20I%20am%20writing%20from%20the%20Forex%20Predictions%20website." target="_blank" rel="noopener">WhatsApp</a></nav>
+<p>© 2026 Forex Predictions, a website of Raevpep Nyombi Kin Investment LTD, P.O. Box 221366, Masaka, Uganda.</p>
+<p>Trading carries a high risk of loss. Content is educational, not financial advice. Some links are affiliate links. <a href="#disclaimer">Read the full disclaimer</a>.</p></div></footer>
 
 <script>
 var POSTS=[],GUIDES=[],TRADES={daily:null,featured:[]},ready=false;
@@ -206,7 +278,7 @@ var hero=im.length?fig(im[0],p,true):'<div class="art" style="margin-top:20px">'
 var acts=(p.pair?'<a class="btn" href="#chart-'+esc(p.pair)+'">Open live chart</a>':'')+(p.pdf?'<a class="btn" href="'+esc(p.pdf)+'" target="_blank" rel="noopener">Read the strategy PDF</a>':'');
 var body=p.body.map(function(x){var m=/^\[image:(\d+)\]$/.exec(x);if(m){var i=im[m[1]-1];if(i&&!used[m[1]]){used[m[1]]=1;return fig(i,p)}return ""}return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("");
 var rest=im.map(function(i,k){return used[k+1]?"":fig(i,p)}).join("");
-$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
+$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice. <a href="#disclaimer">Read the full disclaimer</a>.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
 function route(){var h=(location.hash||"#home").slice(1),v=h,pid;
 if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
 else if(h.indexOf("chart-")==0){var s=decodeURIComponent(h.slice(6));if(/^[A-Za-z0-9_.:!-]+$/.test(s)&&s!=sym){sym=s;loaded.m=0}v="markets"}
@@ -224,7 +296,7 @@ var ICON={buy:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
 function sideOf(t){return t.side=="sell"?"sell":"buy"}
 function sideBadge(t){var s=sideOf(t);return '<span class="side"><span class="dir">'+ICON[s]+'</span><span class="sidetxt">'+(s=="buy"?"Buy · Bullish":"Sell · Bearish")+'</span></span>'}
 function trades(){var d=TRADES.daily,f=(TRADES.featured||[]).slice(0,6),box=$("#todbox"),fb=$("#featbox");
-if(d){var s=sideOf(d);box.hidden=false;box.innerHTML='<div class="tod '+s+'"><div class="tag">Trade of the day · '+fmt(d.date)+(d.timeframe?' · '+esc(d.timeframe):'')+'</div><div class="titlerow"><h2>'+esc(d.symbol)+'</h2>'+sideBadge(d)+'</div><div class="lv"><div><span>'+(s=="buy"?"Buy zone":"Sell zone")+'</span>'+esc(d.entry)+'</div><div><span>Target</span>'+esc(d.target)+'</div><div class="inv"><span>Invalidation</span>'+esc(d.invalidation)+'</div></div><div class="actions" style="margin:0 0 10px">'+(d.tv?'<a class="btn" href="#chart-'+esc(d.tv)+'">Open chart</a>':'')+(d.post?'<a class="btn alt" href="#post-'+esc(d.post)+'">Read the analysis</a>':'')+'</div><p class="fine">An educational idea, not financial advice. Trading carries a high risk of loss.</p></div>'}else box.hidden=true;
+if(d){var s=sideOf(d);box.hidden=false;box.innerHTML='<div class="tod '+s+'"><div class="tag">Trade of the day · '+fmt(d.date)+(d.timeframe?' · '+esc(d.timeframe):'')+'</div><div class="titlerow"><h2>'+esc(d.symbol)+'</h2>'+sideBadge(d)+'</div><div class="lv"><div><span>'+(s=="buy"?"Buy zone":"Sell zone")+'</span>'+esc(d.entry)+'</div><div><span>Target</span>'+esc(d.target)+'</div><div class="inv"><span>Invalidation</span>'+esc(d.invalidation)+'</div></div><div class="actions" style="margin:0 0 10px">'+(d.tv?'<a class="btn" href="#chart-'+esc(d.tv)+'">Open chart</a>':'')+(d.post?'<a class="btn alt" href="#post-'+esc(d.post)+'">Read the analysis</a>':'')+'</div><p class="fine">An educational idea, not financial advice. Trading carries a high risk of loss. <a href="#disclaimer">Read the full disclaimer</a>.</p></div>'}else box.hidden=true;
 if(f.length){var hit=0,stop=0;f.forEach(function(t){if(t.status=="hit")hit++;if(t.status=="stopped")stop++});
 fb.hidden=false;fb.innerHTML='<div class="sechead"><h2>Featured trades</h2><span class="tag">Intraday ideas'+(hit+stop?' · '+hit+' hit, '+stop+' stopped out':'')+'</span></div>'+f.map(function(t){var s=sideOf(t),st=t.status||"open";return '<div class="trow '+s+'"><span class="dir">'+ICON[s]+'</span><div class="tmain"><b>'+esc(t.symbol)+'</b><span class="tag">'+(s=="buy"?"Buy":"Sell")+' · '+esc(t.timeframe||"Intraday")+' · '+fmt(t.date)+'</span></div><div class="tlv"><span>Entry <b>'+esc(t.entry)+'</b></span><span>Target <b>'+esc(t.target)+'</b></span><span>Invalidation <b>'+esc(t.invalidation)+'</b></span></div><span class="status s-'+esc(st)+'">'+(st=="hit"?"Target hit":st=="stopped"?"Stopped out":"Open")+'</span>'+(t.tv?'<a class="btn alt" href="#chart-'+esc(t.tv)+'">Chart</a>':'')+'</div>'}).join("")}else fb.hidden=true}
 var MK=[["Euro / US Dollar","EURUSD","FX:EURUSD","Forex","euro eur usd"],["British Pound / US Dollar","GBPUSD","FX:GBPUSD","Forex","pound gbp cable usd"],["US Dollar / Japanese Yen","USDJPY","FX:USDJPY","Forex","dollar yen jpy"],["US Dollar / Swiss Franc","USDCHF","FX:USDCHF","Forex","franc chf"],["Australian Dollar / US Dollar","AUDUSD","FX:AUDUSD","Forex","aussie aud"],["New Zealand Dollar / US Dollar","NZDUSD","FX:NZDUSD","Forex","kiwi nzd"],["US Dollar / Canadian Dollar","USDCAD","FX:USDCAD","Forex","loonie cad"],["Euro / British Pound","EURGBP","FX:EURGBP","Forex","euro pound"],["Euro / Japanese Yen","EURJPY","FX:EURJPY","Forex","euro yen"],["British Pound / Japanese Yen","GBPJPY","FX:GBPJPY","Forex","pound yen guppy"],["Australian Dollar / Japanese Yen","AUDJPY","FX:AUDJPY","Forex","aussie yen"],["Gold / US Dollar","XAUUSD","OANDA:XAUUSD","Metals","gold xau"],["Silver / US Dollar","XAGUSD","OANDA:XAGUSD","Metals","silver xag"],["WTI Crude Oil","USOIL","TVC:USOIL","Oil","oil wti crude us oil"],["Brent Crude Oil","UKOIL","TVC:UKOIL","Oil","oil brent crude uk oil"],["US Dollar Index","DXY","TVC:DXY","Index","dollar index usd"],["Dow Jones 30","US30","CAPITALCOM:US30","Index","dow dji wall street"],["S&P 500","US500","CAPITALCOM:US500","Index","spx sp500 s&p"],["Nasdaq 100","US100","CAPITALCOM:US100","Index","ndx nas100 nasdaq"],["Bitcoin","BTCUSD","BITSTAMP:BTCUSD","Crypto","btc bitcoin"],["Ethereum","ETHUSD","BITSTAMP:ETHUSD","Crypto","eth ether ethereum"],["XRP","XRPUSD","BITSTAMP:XRPUSD","Crypto","xrp ripple"],["Litecoin","LTCUSD","BITSTAMP:LTCUSD","Crypto","ltc litecoin"],["Solana","SOLUSDT","BINANCE:SOLUSDT","Crypto","sol solana"],["BNB","BNBUSDT","BINANCE:BNBUSDT","Crypto","bnb binance"],["Dogecoin","DOGEUSDT","BINANCE:DOGEUSDT","Crypto","doge dogecoin"],["Cardano","ADAUSDT","BINANCE:ADAUSDT","Crypto","ada cardano"],["Apple","AAPL","NASDAQ:AAPL","Stock","apple"],["Microsoft","MSFT","NASDAQ:MSFT","Stock","microsoft"],["NVIDIA","NVDA","NASDAQ:NVDA","Stock","nvidia"],["Tesla","TSLA","NASDAQ:TSLA","Stock","tesla"],["Amazon","AMZN","NASDAQ:AMZN","Stock","amazon"],["Alphabet (Google)","GOOGL","NASDAQ:GOOGL","Stock","google alphabet"],["Meta Platforms","META","NASDAQ:META","Stock","meta facebook"]];
