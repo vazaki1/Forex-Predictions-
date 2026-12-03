@@ -3,13 +3,12 @@
     "symbol": "WTI crude oil",
     "tv": "TVC:USOIL",
     "side": "buy",
-    "timeframe": "Daily chart idea",
-    "date": "2026-12-01",
-    "entry": "Near the midpoint of the fair value gap, where price reacted today",
-    "target": "Internal range liquidity ($$), then the fair value gap above it",
-    "invalidation": "Price takes out the swing low that caused the CISD displacement",
-    "post": "2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high",
-    "status": "hit"
+    "timeframe": "4-hour chart idea",
+    "date": "2026-12-03",
+    "entry": "83.75 to 85.20 (25% to 50% of the range), after a buy setup",
+    "target": "91.00 (1.5 of the Fibonacci)",
+    "invalidation": "Below the swing low near 82.30 (0% level)",
+    "post": "2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00"
   },
   "featured": [],
   "history": [
