@@ -27,6 +27,13 @@ Options: `--category Crypto`, `--date 2026-12-02`, `--affiliate` (adds the discl
 - Record the result: `python3 tools/add_trade.py status <trade-id> hit` (or `stopped`). Record losses too.
 - The Featured trades section stays hidden until the first trade is added.
 
+## News feed (Finnhub)
+
+The News page slider and story cards come from `api/news.js`, a Vercel function. The Finnhub key is never in the
+code. In Vercel: Project, Settings, Environment Variables, add `FINNHUB_KEY` with your key (all environments), then
+redeploy. Responses are cached for 10 minutes. If the key is missing or Finnhub is down, the page falls back to the
+TradingView news timeline automatically.
+
 ## News page tools
 
 - **Calendar and Heatmaps:** TradingView widgets, loaded only when the tab is opened.
