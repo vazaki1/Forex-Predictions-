@@ -8,7 +8,35 @@
     "entry": "Near the midpoint of the fair value gap, where price reacted today",
     "target": "Internal range liquidity ($$), then the fair value gap above it",
     "invalidation": "Price takes out the swing low that caused the CISD displacement",
-    "post": "2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high"
+    "post": "2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high",
+    "status": "hit"
   },
-  "featured": []
+  "featured": [],
+  "history": [
+    {
+      "id": "2026-12-01-wti-crude-oil-buy",
+      "symbol": "WTI crude oil",
+      "tv": "TVC:USOIL",
+      "side": "buy",
+      "kind": "daily",
+      "timeframe": "Daily chart idea",
+      "opened": "2026-12-01",
+      "closed": "2026-12-03",
+      "entry": 82.45,
+      "stop": 79.05,
+      "target": 86.6,
+      "exit": 86.6,
+      "result": "win",
+      "r": 1.22,
+      "approx": true,
+      "summary": "Price swept the sell-side liquidity below the swing low, shifted delivery (CISD) and reacted at the midpoint of the fair value gap. It then reached the internal range liquidity marked $$ and traded up into the fair value gap above.",
+      "post": "2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high",
+      "before": "images/2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high.webp",
+      "bW": 434,
+      "bH": 782,
+      "after": "images/2026-12-01-wti-crude-oil-buy-after.webp",
+      "aW": 434,
+      "aH": 782
+    }
+  ]
 }

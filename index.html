@@ -134,8 +134,48 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{ma
 #overview{position:sticky;top:76px;align-self:start}
 @media(max-width:600px){.hs-nav{display:none}}
 @media(max-width:820px){#overview{position:static}.slide{aspect-ratio:4/3.3;min-height:0}.sl-t{padding:20px 18px 54px}.sl-s{display:none}.hs-ctl{left:18px}.hs-nav{right:14px}}
+/* results page */
+.status.s-breakeven{color:var(--muted)}
+.note.win{border-left-color:var(--up)}.note.loss{border-left-color:var(--down)}
+.trstrip{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;text-decoration:none;font-size:15px;background:var(--surface)}
+.trstrip span{color:var(--muted)}.trstrip span:last-child{margin-left:auto;color:var(--brand);font-weight:600}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:18px 0}
+.qt{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 16px}
+.qt span{display:block;font-size:13px;color:var(--muted)}
+.qt b{display:block;font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:2px 0}
+.qt small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.qt.big b{font-size:34px}
+.rch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:8px 0}
+.cc{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
+.cc h3{font-size:17px}.cc>p{font-size:13.5px;color:var(--muted);margin:4px 0 12px}
+.cc svg{display:block;max-width:100%}
+.dn{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.lg{list-style:none;padding:0;margin:0;font-size:15px}.lg li{display:flex;align-items:center;gap:8px;margin:6px 0}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.mrow{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:4px 12px;align-items:center;margin:12px 0;font-size:14.5px}
+.mbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+.mbar i{display:block;height:100%}.mw{background:var(--up)}.ml{background:var(--down)}.mb{background:var(--muted)}
+.mt{grid-column:2;font-size:12.5px;color:var(--muted)}
+.mh{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 0}
+.tlog{border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.tlh{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.tlh h3{font-size:20px;margin-right:4px}
+.tlr{margin-left:auto;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.tlr.up{color:var(--up)}.tlr.dn2{color:var(--down)}
+.tlx{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.tlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.tlg div{background:var(--surface);border-radius:10px;padding:9px 12px;font-size:16px;font-weight:600}
+.tlg span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.tls{margin:10px 0;max-width:62ch}
+.tli{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:16px 0 8px}
+.tli figure{margin:0;max-width:none}.tli img{border-radius:12px}
+.tli figcaption{text-align:left;font-weight:600;color:var(--text)}
+.how{border:1px solid var(--line);border-radius:var(--r);padding:4px 18px;margin:30px 0 16px}
+.how summary{cursor:pointer;font-weight:600;padding:12px 0}
+.how p{margin:8px 0 12px;font-size:15.5px;max-width:68ch}
+@media(max-width:600px){.tlr{margin-left:0;width:100%}}
 main{min-height:100vh}
-body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.ready) #v-learn section,body:not(.ready) #v-post section{visibility:hidden}
+body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.ready) #v-learn section,body:not(.ready) #v-post section,body:not(.ready) #v-results section{visibility:hidden}
 .ntab .prose{margin-bottom:16px}.ntab .prose p{margin:10px 0}
 .cotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:14px 0}
 .cot{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px;display:flex;flex-direction:column}
@@ -179,7 +219,7 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 <body>
 <header><div class="wrap bar">
 <a class="logo" href="#home"><i></i>Forex Predictions</a>
-<nav aria-label="Main"><a href="#home" data-r="home">Home</a><a href="#markets" data-r="markets">Charts</a><a href="#news" data-r="news">News</a><a href="#learn" data-r="learn">Learn</a><a href="#about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#home" data-r="home">Home</a><a href="#markets" data-r="markets">Charts</a><a href="#news" data-r="news">News</a><a href="#results" data-r="results">Results</a><a href="#learn" data-r="learn">Learn</a><a href="#about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
 <button class="icon" id="theme" aria-label="Toggle light and dark mode">◐</button>
 </div><div id="tape"></div></header>
 
@@ -190,6 +230,7 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 <p class="lead">Live prices, fast charts and plain-English analysis. Free, with no sign-up.</p>
 <div class="chips" style="margin-top:24px"><a class="btn" href="#markets">Open live charts</a></div></div>
 <section id="todbox" style="padding-top:0" hidden></section>
+<section id="trbox" style="padding:0 0 24px" hidden></section>
 <section id="featbox" style="padding-top:0" hidden></section>
 <section style="padding-top:0"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Latest analysis</h2><input class="search" id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
 <div class="grid" id="posts" style="margin-top:20px"></div></section>
@@ -233,6 +274,20 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 
 <!-- ARTICLE -->
 <div class="view" id="v-post"><section><article class="prose" id="article"></article></section></div>
+
+<!-- RESULTS -->
+<div class="view" id="v-results"><section><h1 style="font-size:40px">Results</h1>
+<p class="lead" style="margin-top:10px">Every trade idea we close is recorded here with the chart before and after. Wins and losses are counted the same way.</p>
+<div id="rnote"></div><div id="rstats"></div><div id="rcharts"></div>
+<h2 style="margin-top:36px">Trade log</h2><div id="rlog"></div>
+<details class="how"><summary>How to read these numbers</summary>
+<p><b>R</b> is the amount risked on a trade: the distance from the entry to the stop. A trade that gains twice what it risked is +2R, and one stopped out is about −1R. Measuring in R lets us compare trades in different markets and sizes.</p>
+<p><b>Win rate and its 95% range.</b> The range (a Wilson confidence interval) shows how much of a win rate could be luck, given the number of trades. One win from one trade is a 100% win rate, but the range runs from about 21% to 100%. The range narrows as trades are added.</p>
+<p><b>Expectancy</b> is the average R per trade. Above zero means the trades made money on average. <b>Total result</b> is all the R added up.</p>
+<p><b>Profit factor</b> is the total R won divided by the total R lost. Above 1 is profitable. It appears after the first loss. <b>Break-even win rate</b> is the win rate you need to break even at your average win and loss size. If the real win rate is above it, the approach is profitable.</p>
+<p><b>Max drawdown</b> is the largest fall in total R from a previous high point. It shows how rough the worst stretch was.</p>
+<p><b>What these numbers leave out.</b> They come from trade ideas published on this site, measured at the levels we published. They are not the results of any client account. They exclude spreads, commissions and slippage, and you may not get the same fills. Some levels are read from charts and marked as approximate. Past results do not predict future results.</p></details>
+<p class="fine">Educational only. Read our <a href="#disclaimer">financial disclaimer</a>.</p></section></div>
 
 <!-- LEARN -->
 <div class="view" id="v-learn"><section><h2>Learn the strategy</h2>
@@ -352,7 +407,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function fmt(d){try{return new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}catch(e){return d}}
 function art(a){return '<svg viewBox="0 0 160 100" preserveAspectRatio="none"><defs><linearGradient id="g'+a[0].slice(1)+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a[0]+'"/><stop offset="1" stop-color="'+a[1]+'"/></linearGradient></defs><rect width="160" height="100" fill="url(#g'+a[0].slice(1)+')"/><path d="M0 78 22 62 40 70 62 44 84 54 108 28 130 38 160 12" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'}
 function thumb(p){return p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.title)+'" loading="lazy" decoding="async">':art(p.art||["#6d1a2e","#1a0a10"])}
-function list(f){f=(f||"").toLowerCase();var h="";POSTS.forEach(function(p){if((p.title+p.excerpt+p.category).toLowerCase().indexOf(f)<0)return;h+='<a class="card" href="#post-'+esc(p.id)+'"><div class="art">'+thumb(p)+'</div><div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p></a>'});$("#posts").innerHTML=h||'<p class="lead">No articles match that search. Try “EUR/USD” or “Bitcoin”.</p>'}
+function list(f){f=(f||"").toLowerCase();var h="";POSTS.forEach(function(p){if((p.title+p.excerpt+p.category).toLowerCase().indexOf(f)<0)return;h+='<a class="card" href="#post-'+esc(p.id)+'"><div class="art">'+thumb(p)+'</div><div class="meta">'+esc(p.category)+' · '+fmt(p.date)+(p.result?' <span class="status s-'+esc(p.result.status)+'">'+(STXT[p.result.status]||'')+'</span>':'')+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p></a>'});$("#posts").innerHTML=h||'<p class="lead">No articles match that search. Try “EUR/USD” or “Bitcoin”.</p>'}
 function learn(){$("#guides").innerHTML=GUIDES.map(function(g){return '<div class="guide"><div><div class="meta">'+esc(g.level||"Guide")+' · '+esc(g.pages)+' pages · Updated '+fmt(g.updated)+'</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.description)+'</p></div><a class="btn" href="'+esc(g.file)+'" target="_blank" rel="noopener">Open PDF</a></div>'}).join("")||'<p class="lead">No guides have been published yet.</p>'}
 function widget(el,src,cfg){el.innerHTML="";var w=document.createElement("div");w.className="tradingview-widget-container";w.style.cssText="height:100%;width:100%";var i=document.createElement("div");i.className="tradingview-widget-container__widget";i.style.cssText="height:100%;width:100%";w.appendChild(i);var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-"+src+".js";s.async=true;cfg.colorTheme=dark()?"dark":"light";cfg.isTransparent=true;s.text=JSON.stringify(cfg);w.appendChild(s);el.appendChild(w)}
 function dark(){var t=document.documentElement.dataset.theme;return t?t=="dark":matchMedia("(prefers-color-scheme:dark)").matches}
@@ -370,7 +425,7 @@ var hero=im.length?fig(im[0],p,true):'<div class="art" style="margin-top:20px">'
 var acts=(p.pair?'<a class="btn" href="#chart-'+esc(p.pair)+'">Open live chart</a>':'')+(p.pdf?'<a class="btn" href="'+esc(p.pdf)+'" target="_blank" rel="noopener">Read the strategy PDF</a>':'');
 var body=p.body.map(function(x){var m=/^\[image:(\d+)\]$/.exec(x);if(m){var i=im[m[1]-1];if(i&&!used[m[1]]){used[m[1]]=1;return fig(i,p)}return ""}return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("");
 var rest=im.map(function(i,k){return used[k+1]?"":fig(i,p)}).join("");
-$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice. <a href="#disclaimer">Read the full disclaimer</a>.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
+$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.result?'<div class="note '+(p.result.status=="hit"?"win":p.result.status=="stopped"?"loss":"")+'"><b>Result: '+(STXT[p.result.status]||"")+'.</b> '+esc(p.result.text||"")+' <a href="#results">See all results</a></div>':'')+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice. <a href="#disclaimer">Read the full disclaimer</a>.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
 function route(){var h=(location.hash||"#home").slice(1),v=h,pid,tab="headlines";
 if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
 else if(h.indexOf("news-")==0){tab=h.slice(5);v="news"}
@@ -382,6 +437,7 @@ if(v!="post")document.title="Forex Predictions – Live Prices, Charts & Market 
 if(v=="post")post(pid);
 if(v=="markets"&&!loaded.m){loaded.m=1;chips();chart()}
 if(v=="news")newsTab(tab);
+if(v=="results")resultsView();
 scrollTo(0,0)}
 $("#theme").onclick=function(){var n=dark()?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("th",n)}catch(e){}tape();loaded={};if($("#v-markets").classList.contains("on")){chart()}route()};
 try{var s=localStorage.getItem("th");if(s)document.documentElement.dataset.theme=s}catch(e){}
@@ -389,7 +445,8 @@ var ICON={buy:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
 function sideOf(t){return t.side=="sell"?"sell":"buy"}
 function sideBadge(t){var s=sideOf(t);return '<span class="side"><span class="dir">'+ICON[s]+'</span><span class="sidetxt">'+(s=="buy"?"Buy · Bullish":"Sell · Bearish")+'</span></span>'}
 function trades(){var d=TRADES.daily,f=(TRADES.featured||[]).slice(0,6),box=$("#todbox"),fb=$("#featbox");
-if(d){var s=sideOf(d);box.hidden=false;box.innerHTML='<div class="tod '+s+'"><div class="tag">Trade of the day · '+fmt(d.date)+(d.timeframe?' · '+esc(d.timeframe):'')+'</div><div class="titlerow"><h2>'+esc(d.symbol)+'</h2>'+sideBadge(d)+'</div><div class="lv"><div><span>'+(s=="buy"?"Buy zone":"Sell zone")+'</span>'+esc(d.entry)+'</div><div><span>Target</span>'+esc(d.target)+'</div><div class="inv"><span>Invalidation</span>'+esc(d.invalidation)+'</div></div><div class="actions" style="margin:0 0 10px">'+(d.tv?'<a class="btn" href="#chart-'+esc(d.tv)+'">Open chart</a>':'')+(d.post?'<a class="btn alt" href="#post-'+esc(d.post)+'">Read the analysis</a>':'')+'</div><p class="fine">An educational idea, not financial advice. Trading carries a high risk of loss. <a href="#disclaimer">Read the full disclaimer</a>.</p></div>'}else box.hidden=true;
+if(d){var s=sideOf(d);box.hidden=false;box.innerHTML='<div class="tod '+s+'"><div class="tag">Trade of the day · '+fmt(d.date)+(d.timeframe?' · '+esc(d.timeframe):'')+'</div><div class="titlerow"><h2>'+esc(d.symbol)+'</h2><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+sideBadge(d)+(d.status?'<span class="status s-'+esc(d.status)+'">'+(STXT[d.status]||"")+'</span>':'')+'</span></div><div class="lv"><div><span>'+(s=="buy"?"Buy zone":"Sell zone")+'</span>'+esc(d.entry)+'</div><div><span>Target</span>'+esc(d.target)+'</div><div class="inv"><span>Invalidation</span>'+esc(d.invalidation)+'</div></div><div class="actions" style="margin:0 0 10px">'+(d.tv?'<a class="btn" href="#chart-'+esc(d.tv)+'">Open chart</a>':'')+(d.post?'<a class="btn alt" href="#post-'+esc(d.post)+'">Read the analysis</a>':'')+(d.status?'<a class="btn alt" href="#results">See the result</a>':'')+'</div><p class="fine">An educational idea, not financial advice. Trading carries a high risk of loss. <a href="#disclaimer">Read the full disclaimer</a>.</p></div>'}else box.hidden=true;
+trStrip();
 if(f.length){var hit=0,stop=0;f.forEach(function(t){if(t.status=="hit")hit++;if(t.status=="stopped")stop++});
 fb.hidden=false;fb.innerHTML='<div class="sechead"><h2>Featured trades</h2><span class="tag">Intraday ideas'+(hit+stop?' · '+hit+' hit, '+stop+' stopped out':'')+'</span></div>'+f.map(function(t){var s=sideOf(t),st=t.status||"open";return '<div class="trow '+s+'"><span class="dir">'+ICON[s]+'</span><div class="tmain"><b>'+esc(t.symbol)+'</b><span class="tag">'+(s=="buy"?"Buy":"Sell")+' · '+esc(t.timeframe||"Intraday")+' · '+fmt(t.date)+'</span></div><div class="tlv"><span>Entry <b>'+esc(t.entry)+'</b></span><span>Target <b>'+esc(t.target)+'</b></span><span>Invalidation <b>'+esc(t.invalidation)+'</b></span></div><span class="status s-'+esc(st)+'">'+(st=="hit"?"Target hit":st=="stopped"?"Stopped out":"Open")+'</span>'+(t.tv?'<a class="btn alt" href="#chart-'+esc(t.tv)+'">Chart</a>':'')+'</div>'}).join("")}else fb.hidden=true}
 var MK=[["Euro / US Dollar","EURUSD","FX:EURUSD","Forex","euro eur usd"],["British Pound / US Dollar","GBPUSD","FX:GBPUSD","Forex","pound gbp cable usd"],["US Dollar / Japanese Yen","USDJPY","FX:USDJPY","Forex","dollar yen jpy"],["US Dollar / Swiss Franc","USDCHF","FX:USDCHF","Forex","franc chf"],["Australian Dollar / US Dollar","AUDUSD","FX:AUDUSD","Forex","aussie aud"],["New Zealand Dollar / US Dollar","NZDUSD","FX:NZDUSD","Forex","kiwi nzd"],["US Dollar / Canadian Dollar","USDCAD","FX:USDCAD","Forex","loonie cad"],["Euro / British Pound","EURGBP","FX:EURGBP","Forex","euro pound"],["Euro / Japanese Yen","EURJPY","FX:EURJPY","Forex","euro yen"],["British Pound / Japanese Yen","GBPJPY","FX:GBPJPY","Forex","pound yen guppy"],["Australian Dollar / Japanese Yen","AUDJPY","FX:AUDJPY","Forex","aussie yen"],["Gold / US Dollar","XAUUSD","OANDA:XAUUSD","Metals","gold xau"],["Silver / US Dollar","XAGUSD","OANDA:XAGUSD","Metals","silver xag"],["WTI Crude Oil","USOIL","TVC:USOIL","Oil","oil wti crude us oil"],["Brent Crude Oil","UKOIL","TVC:UKOIL","Oil","oil brent crude uk oil"],["US Dollar Index","DXY","TVC:DXY","Index","dollar index usd"],["Dow Jones 30","US30","CAPITALCOM:US30","Index","dow dji wall street"],["S&P 500","US500","CAPITALCOM:US500","Index","spx sp500 s&p"],["Nasdaq 100","US100","CAPITALCOM:US100","Index","ndx nas100 nasdaq"],["Bitcoin","BTCUSD","BITSTAMP:BTCUSD","Crypto","btc bitcoin"],["Ethereum","ETHUSD","BITSTAMP:ETHUSD","Crypto","eth ether ethereum"],["XRP","XRPUSD","BITSTAMP:XRPUSD","Crypto","xrp ripple"],["Litecoin","LTCUSD","BITSTAMP:LTCUSD","Crypto","ltc litecoin"],["Solana","SOLUSDT","BINANCE:SOLUSDT","Crypto","sol solana"],["BNB","BNBUSDT","BINANCE:BNBUSDT","Crypto","bnb binance"],["Dogecoin","DOGEUSDT","BINANCE:DOGEUSDT","Crypto","doge dogecoin"],["Cardano","ADAUSDT","BINANCE:ADAUSDT","Crypto","ada cardano"],["Apple","AAPL","NASDAQ:AAPL","Stock","apple"],["Microsoft","MSFT","NASDAQ:MSFT","Stock","microsoft"],["NVIDIA","NVDA","NASDAQ:NVDA","Stock","nvidia"],["Tesla","TSLA","NASDAQ:TSLA","Stock","tesla"],["Amazon","AMZN","NASDAQ:AMZN","Stock","amazon"],["Alphabet (Google)","GOOGL","NASDAQ:GOOGL","Stock","google alphabet"],["Meta Platforms","META","NASDAQ:META","Stock","meta facebook"]];
@@ -454,6 +511,69 @@ var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(funct
 $("#ncats").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;ncat=b.dataset.c;nshow=9;document.querySelectorAll("#ncats .chip").forEach(function(c){c.setAttribute("aria-pressed",c==b)});renderGrid()};
 $("#nmorebtn").onclick=function(){nshow+=9;renderGrid()};
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName=="IMG"&&t.closest&&t.closest("#nlive,#ngrid")&&t.dataset.c){t.outerHTML=art(CATA[t.dataset.c]||CATA.general)}},true)})();
+var STXT={hit:"Target hit",stopped:"Stopped out",breakeven:"Breakeven",open:"Open"},RES2ST={win:"hit",loss:"stopped",breakeven:"breakeven"};
+function fR(r){return(r>0?"+":r<0?"−":"")+Math.abs(r).toFixed(2)+"R"}
+function pc(x){return Math.round(x*100)+"%"}
+function wilson(w,n){if(!n)return[0,0];var z=1.96,p=w/n,d=1+z*z/n,c=p+z*z/(2*n),m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.max(0,(c-m)/d),Math.min(1,(c+m)/d)]}
+function ticks(a,b,k){var s=(b-a)/k,m=Math.pow(10,Math.floor(Math.log(s)/Math.LN10)),f=s/m,ns=f<1.5?1:f<3?2:f<7?5:10;s=ns*m;var t=[];for(var v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)t.push(+v.toFixed(6));return t}
+function sumA(a){return a.reduce(function(x,y){return x+y},0)}
+function calc(H){var h=H.slice().sort(function(a,b){return a.closed<b.closed?-1:a.closed>b.closed?1:a.opened<b.opened?-1:a.opened>b.opened?1:0}),o={h:h,n:h.length,w:0,l:0,b:0,R:[],cum:[0],tot:0,dd:0,sw:0,sl:0,days:[],wins:[],losses:[]},pk=0,cw=0,cl=0;
+h.forEach(function(t){if(t.result=="win"){o.w++;cw++;cl=0;o.sw=Math.max(o.sw,cw)}else if(t.result=="loss"){o.l++;cl++;cw=0;o.sl=Math.max(o.sl,cl)}else{o.b++;cw=0;cl=0}
+if(typeof t.r=="number"){o.R.push(t.r);o.tot+=t.r;o.cum.push(o.tot);pk=Math.max(pk,o.tot);o.dd=Math.max(o.dd,pk-o.tot);if(t.r>0)o.wins.push(t.r);else if(t.r<0)o.losses.push(-t.r)}
+var d=(Date.parse(t.closed)-Date.parse(t.opened))/864e5;if(d>=0)o.days.push(d)});
+o.avgW=o.wins.length?sumA(o.wins)/o.wins.length:null;o.avgL=o.losses.length?sumA(o.losses)/o.losses.length:null;
+o.exp=o.R.length?o.tot/o.R.length:null;o.pf=o.losses.length?sumA(o.wins)/sumA(o.losses):null;
+o.be=(o.avgW!=null&&o.avgL!=null)?1/(1+o.avgW/o.avgL):null;o.avgDays=o.days.length?sumA(o.days)/o.days.length:null;
+var ci=wilson(o.w,o.n);o.lo=ci[0];o.hi=ci[1];o.wr=o.n?o.w/o.n:null;return o}
+function trStrip(){var b=$("#trbox"),H=TRADES.history||[];if(!H.length){b.hidden=true;return}var o=calc(H);b.hidden=false;
+b.innerHTML='<a class="trstrip" href="#results"><b>Track record</b><span>'+o.w+(o.w==1?" win, ":" wins, ")+o.l+(o.l==1?" loss":" losses")+(o.b?", "+o.b+" breakeven":"")+' so far</span><span>See every trade and the numbers</span></a>'}
+function prc(t,k){var v=[t.entry,t.stop,t.target,t.exit].filter(function(x){return typeof x=="number"}),d=2;v.forEach(function(x){var s=String(x),i=s.indexOf(".");if(i>=0)d=Math.max(d,s.length-i-1)});return t[k].toFixed(d)}
+function dn(o){var C=2*Math.PI*54,off=0,s='<circle cx="70" cy="70" r="54" fill="none" stroke="var(--line)" stroke-width="18"/>';
+[["Wins",o.w,"var(--up)"],["Losses",o.l,"var(--down)"],["Breakeven",o.b,"var(--muted)"]].forEach(function(g){if(!g[1])return;var len=g[1]/o.n*C;s+='<circle cx="70" cy="70" r="54" fill="none" stroke="'+g[2]+'" stroke-width="18" stroke-dasharray="'+len.toFixed(2)+" "+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 70 70)"/>';off+=len});
+return'<div class="dn"><svg viewBox="0 0 140 140" width="170" height="170" role="img" aria-label="Outcomes: '+o.w+" wins, "+o.l+" losses, "+o.b+' breakeven">'+s+'<text x="70" y="70" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">'+pc(o.wr)+'</text><text x="70" y="88" text-anchor="middle" font-size="11" fill="var(--muted)">win rate</text></svg><ul class="lg"><li><i style="background:var(--up)"></i>Wins: '+o.w+'</li><li><i style="background:var(--down)"></i>Losses: '+o.l+'</li><li><i style="background:var(--muted)"></i>Breakeven: '+o.b+'</li></ul></div>'}
+function chEq(el,o){var pts=o.cum;if(pts.length<2){el.innerHTML='<p class="fine">The curve appears after the first trade with recorded levels.</p>';return}
+var W=Math.max(240,Math.floor(el.clientWidth)),H=230,L=48,Rr=18,T=16,B=32,n=pts.length-1,mn=Math.min.apply(null,pts.concat(0)),mx=Math.max.apply(null,pts.concat(0));if(mx==mn)mx=mn+1;var pad=(mx-mn)*.15;mn-=pad;mx+=pad;
+var X=function(i){return L+i/n*(W-L-Rr)},Y=function(v){return T+(mx-v)/(mx-mn)*(H-T-B)},g="";
+ticks(mn,mx,4).forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+(v>0?"+":v<0?"−":"")+Math.abs(v)+'R</text>'});
+g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--muted)" stroke-dasharray="4 4"/>';
+var line=pts.map(function(v,i){return(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)}).join(" ");
+g+='<path d="'+line+" L"+X(n).toFixed(1)+" "+Y(0).toFixed(1)+" L"+X(0).toFixed(1)+" "+Y(0).toFixed(1)+'Z" fill="var(--brand)" opacity=".12"/><path d="'+line+'" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>';
+if(n<=40)pts.forEach(function(v,i){g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(i==n?5:3)+'" fill="var(--brand)"/>'});
+var st=Math.max(1,Math.ceil(n/6));for(var i=0;i<=n;i+=st)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+i+'</text>';
+g+='<text x="'+(W-Rr)+'" y="'+(Y(pts[n])-10).toFixed(1)+'" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">'+fR(pts[n])+'</text>';
+el.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Running total in R after each trade. It now stands at '+fR(pts[n])+" after "+n+' trades">'+g+'</svg>'}
+function chBars(el,o){var v=o.R;if(!v.length){el.innerHTML='<p class="fine">Bars appear after the first trade with recorded levels.</p>';return}
+var W=Math.max(240,Math.floor(el.clientWidth)),H=230,L=48,Rr=12,T=22,B=32,mn=Math.min.apply(null,v.concat(-.5)),mx=Math.max.apply(null,v.concat(.5)),pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+var Y=function(x){return T+(mx-x)/(mx-mn)*(H-T-B)},slot=(W-L-Rr)/v.length,bw=Math.max(2,Math.min(46,slot*.62)),g="";
+ticks(mn,mx,4).forEach(function(t){g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(Y(t)+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+(t>0?"+":t<0?"−":"")+Math.abs(t)+'R</text>'});
+var st=Math.max(1,Math.ceil(v.length/8));
+v.forEach(function(r,i){var cx=L+slot*(i+.5),y0=Y(0),y1=Y(r),top=Math.min(y0,y1),ht=Math.max(2,Math.abs(y1-y0));g+='<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+ht.toFixed(1)+'" rx="3" fill="'+(r>0?"var(--up)":r<0?"var(--down)":"var(--muted)")+'"/>';
+if(v.length<=16)g+='<text x="'+cx.toFixed(1)+'" y="'+(r>=0?top-6:top+ht+14).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">'+fR(r)+'</text>';
+if(i%st==0)g+='<text x="'+cx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+(i+1)+'</text>'});
+g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--muted)"/>';
+el.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Result of each trade in R, from the first to trade number '+v.length+'">'+g+'</svg>'}
+function grp(h,key,label){var m={},ord=[];h.forEach(function(t){var k=key(t);if(!m[k]){m[k]={w:0,l:0,b:0,r:0};ord.push(k)}var g=m[k];if(t.result=="win")g.w++;else if(t.result=="loss")g.l++;else g.b++;if(typeof t.r=="number")g.r+=t.r});
+var mx=Math.max.apply(null,ord.map(function(k){return m[k].w+m[k].l+m[k].b}));
+return ord.map(function(k){var g=m[k],T=g.w+g.l+g.b,f=function(x){return(x/mx*100).toFixed(1)+"%"};return'<div class="mrow"><div>'+esc(label(k))+'</div><div class="mbar" role="img" aria-label="'+g.w+" wins, "+g.l+" losses, "+g.b+' breakeven"><i class="mw" style="width:'+f(g.w)+'"></i><i class="ml" style="width:'+f(g.l)+'"></i><i class="mb" style="width:'+f(g.b)+'"></i></div><div class="mt">'+g.w+" W · "+g.l+" L"+(g.b?" · "+g.b+" BE":"")+" · "+fR(g.r)+"</div></div>"}).join("")}
+function logItem(t){var s=sideOf(t),st=RES2ST[t.result]||"open",days=Math.round((Date.parse(t.closed)-Date.parse(t.opened))/864e5);
+var lv=[["Entry","entry"],["Stop","stop"],["Target","target"],["Exit","exit"]].filter(function(x){return typeof t[x[1]]=="number"}).map(function(x){return"<div><span>"+x[0]+"</span>"+prc(t,x[1])+"</div>"}).join("");
+var fg=function(src,w,hh,lab,alt){return src?'<figure><a href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(alt)+'" width="'+(w||434)+'" height="'+(hh||782)+'" loading="lazy" decoding="async"></a><figcaption>'+lab+'</figcaption></figure>':""};
+return'<article class="tlog"><div class="tlh"><h3>'+esc(t.symbol)+'</h3>'+sideBadge(t)+'<span class="status s-'+st+'">'+(STXT[st]||"")+'</span>'+(typeof t.r=="number"?'<span class="tlr '+(t.r>0?"up":t.r<0?"dn2":"")+'">'+fR(t.r)+'</span>':"")+'</div>'
++'<p class="tlx">Opened '+fmt(t.opened)+", closed "+fmt(t.closed)+(days>0?" ("+days+(days==1?" day":" days")+")":"")+(t.timeframe?" · "+esc(t.timeframe):"")+'</p>'
++(lv?'<div class="tlg">'+lv+"</div>":"")+(t.approx?'<p class="fine">Levels are approximate, read from the published charts.</p>':"")
++(t.summary?'<p class="tls">'+esc(t.summary)+"</p>":"")
++((t.before||t.after)?'<div class="tli">'+fg(t.before,t.bW,t.bH,"Before, "+fmt(t.opened),esc(t.symbol)+" chart when the idea was published")+fg(t.after,t.aW,t.aH,"After, "+fmt(t.closed),esc(t.symbol)+" chart when the trade closed")+"</div>":"")
++'<div class="actions" style="margin:10px 0 0">'+(t.post?'<a class="btn alt" href="#post-'+esc(t.post)+'">Read the original analysis</a>':"")+(t.tv?'<a class="btn alt" href="#chart-'+esc(t.tv)+'">Open live chart</a>':"")+"</div></article>"}
+function resultsCharts(){if(!ready||!$("#v-results").classList.contains("on")||!$("#c-eq"))return;var o=calc(TRADES.history||[]);chEq($("#c-eq"),o);chBars($("#c-bars"),o)}
+function resultsView(){if(!ready)return;var H=TRADES.history||[],o=calc(H);
+if(!o.n){$("#rnote").innerHTML='<div class="note">No trades have been closed yet. Results appear here as soon as the first one finishes.</div>';$("#rstats").innerHTML="";$("#rcharts").innerHTML="";$("#rlog").innerHTML="";return}
+$("#rnote").innerHTML=o.n<30?'<div class="note"><b>Small sample.</b> Only '+o.n+(o.n==1?" trade has":" trades have")+' closed so far. That tells you very little: with '+o.n+(o.n==1?" trade":" trades")+', a '+pc(o.wr)+' win rate could easily be luck (the 95% range is '+pc(o.lo)+" to "+pc(o.hi)+'). These numbers become meaningful after roughly 30 or more closed trades. Until then, treat this page as an honest log, not proof.</div>':'<div class="note">Based on '+o.n+' closed trades.</div>';
+var T=[["Closed trades",o.n,"Ideas that have finished",1],["Win rate",pc(o.wr),"95% range "+pc(o.lo)+" to "+pc(o.hi),1],["Expectancy",o.exp!=null?fR(o.exp):"n/a","Average result per trade, in R",1],["Total result",o.R.length?fR(o.tot):"n/a","All trades added together",1],
+["Wins, losses, breakeven",o.w+" – "+o.l+" – "+o.b,"Counted the same way for every trade"],["Average win / loss",(o.avgW!=null?fR(o.avgW):"n/a")+" / "+(o.avgL!=null?fR(-o.avgL):"n/a"),"Average size of winners and losers"],["Profit factor",o.pf!=null?o.pf.toFixed(2):(o.wins.length?"No losses yet":"n/a"),"Total R won divided by total R lost"],["Break-even win rate",o.be!=null?pc(o.be):"n/a","Needed to break even at this win and loss size"],["Max drawdown",o.R.length?(o.dd?fR(-o.dd):"0.00R"):"n/a","Largest fall from a peak"],["Longest streak","W"+o.sw+" / L"+o.sl,"Most wins and losses in a row"],["Average time in trade",o.avgDays!=null?(o.avgDays<1?"Under a day":o.avgDays.toFixed(1)+" days"):"n/a","From open to close"]];
+$("#rstats").innerHTML='<div class="qs">'+T.map(function(x){return'<div class="qt'+(x[3]?" big":"")+'"><span>'+x[0]+"</span><b>"+x[1]+"</b><small>"+x[2]+"</small></div>"}).join("")+"</div>";
+$("#rcharts").innerHTML='<div class="rch"><div class="cc"><h3>Outcomes</h3><p>How the closed trades ended.</p>'+dn(o)+'</div><div class="cc"><h3>Running total in R</h3><p>Total result after each trade. Higher and steadier is better.</p><div id="c-eq"></div></div><div class="cc"><h3>Result of each trade</h3><p>Each bar is one trade, in R, in the order they closed.</p><div id="c-bars"></div></div><div class="cc"><h3>By market and direction</h3><p>Wins, losses and total R.</p><div class="mh">Market</div>'+grp(o.h,function(t){return t.symbol},function(k){return k})+'<div class="mh">Direction</div>'+grp(o.h,function(t){return t.side=="sell"?"sell":"buy"},function(k){return k=="buy"?"Buy ideas":"Sell ideas"})+"</div></div>";
+$("#rlog").innerHTML=o.h.slice().reverse().map(logItem).join("");resultsCharts()}
+var rrt;addEventListener("resize",function(){clearTimeout(rrt);rrt=setTimeout(resultsCharts,150)});
 var TABS=["headlines","calendar","cot","fed","heat"];
 function newsTab(t){
 if(TABS.indexOf(t)<0||(t=="cot"&&$("#tab-cot").hidden))t="headlines";

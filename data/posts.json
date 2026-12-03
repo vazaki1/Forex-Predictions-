@@ -31,6 +31,13 @@
         "h": 782,
         "alt": "Close-up of the WTI crude oil daily chart with the CISD, the internal range high marked with dollar signs and two fair value gaps",
         "caption": "Close-up: today's reaction inside the fair value gap, with a second gap above."
+      },
+      {
+        "src": "images/2026-12-01-wti-crude-oil-buy-after.webp",
+        "w": 434,
+        "h": 782,
+        "alt": "WTI crude oil daily chart on December 3 showing price rising through the $$ level and into the upper fair value gap before pulling back",
+        "caption": "After, December 3: price took the $$ level and traded into the fair value gap above."
       }
     ],
     "body": [
@@ -41,8 +48,15 @@
       "[image:3]",
       "The close-up shows today's reaction. Price reacted inside the consequent encroachment, the midpoint, of a fair value gap. We are targeting the low-hanging fruit above: the internal range liquidity, marked $$ on the chart. A second fair value gap sits just above it, which adds weight to the idea that price is drawn up there.",
       "<b>Invalidation.</b> This idea is wrong if price takes out the swing low that caused the CISD displacement.",
-      "We think oil is bullish. This is one idea, not a guarantee, and it is not financial advice."
+      "We think oil is bullish. This is one idea, not a guarantee, and it is not financial advice.",
+      "<b>Update, December 3, 2026: target reached.</b> Oil took the internal range liquidity marked $$ and traded up into the fair value gap above it. Price has since pulled back. The idea worked as described, and we have recorded it on the <a href=\"#results\">Results page</a> with the before and after charts.",
+      "[image:4]"
     ],
-    "pair": "TVC:USOIL"
+    "pair": "TVC:USOIL",
+    "result": {
+      "status": "hit",
+      "date": "2026-12-03",
+      "text": "Price reached our target on December 3, 2026."
+    }
   }
 ]

@@ -25,6 +25,7 @@ Options: `--category Crypto`, `--date 2026-12-02`, `--affiliate` (adds the discl
 - Trade of the day: `python3 tools/add_trade.py add --daily --symbol ... --tv ... --side buy --entry ... --target ... --invalidation ...`
 - Featured intraday trade: same command without `--daily`. Buy shows a green icon, sell a red one.
 - Record the result: `python3 tools/add_trade.py status <trade-id> hit` (or `stopped`). Record losses too.
+- Close a trade into the Results page (before/after charts, R, stats): `python3 tools/close_trade.py --symbol "WTI crude oil" --tv TVC:USOIL --side buy --opened 2026-12-01 --closed 2026-12-03 --entry 82.45 --stop 79.05 --target 86.6 --exit 86.6 --result win --before images/x.webp --after /path/after.png --post <post-id> --summary "..."`. Add `--approx` if levels were read from a chart and `--replace` to correct an existing entry. Record losses and breakevens the same way.
 - The Featured trades section stays hidden until the first trade is added.
 
 ## News feed (Finnhub)
