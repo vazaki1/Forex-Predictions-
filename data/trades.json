@@ -10,7 +10,21 @@
     "invalidation": "Below the swing low near 82.30 (0% level)",
     "post": "2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00"
   },
-  "featured": [],
+  "featured": [
+    {
+      "symbol": "EUR/JPY",
+      "tv": "FX:EURJPY",
+      "side": "buy",
+      "timeframe": "1-hour chart idea",
+      "date": "2026-12-07",
+      "entry": "Near 174.35, or a dip into the breaker block (173.60 to 173.95)",
+      "target": "175.50 (swing high)",
+      "invalidation": "Below the swing low near 173.45",
+      "post": "2026-12-07-eur-jpy-buyers-defend-the-breaker-block-175-50-in-sight",
+      "id": "2026-12-07-eur-jpy-buy",
+      "status": "open"
+    }
+  ],
   "history": [
     {
       "id": "2026-12-01-wti-crude-oil-buy",
