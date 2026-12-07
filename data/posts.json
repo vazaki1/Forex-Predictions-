@@ -64,9 +64,15 @@
    "<b>What we want to see.</b> We do not buy just because price touches the zone. Inside it we want to see a buy setup on a lower timeframe, such as a change in state of delivery to the upside. Only then do we look for long entries.",
    "<b>Target.</b> The projection runs up to the 1.5 level, or 150% of the Fibonacci, near 91.00. The arrow on the chart shows the path we expect.",
    "<b>Invalidation.</b> This idea is wrong if price trades below the swing low, the 0% level near 82.30. Below it, the character of the market has changed, and we step aside.",
-   "The levels are read from the chart, so treat them as approximate. This is one idea, not a guarantee, and it is not financial advice. Read our <a href=\"#disclaimer\">disclaimer</a>."
+   "The levels are read from the chart, so treat them as approximate. This is one idea, not a guarantee, and it is not financial advice. Read our <a href=\"#disclaimer\">disclaimer</a>.",
+   "<b>Update, December 7, 2026: stopped out.</b> Price traded below the swing low, our invalidation level, so the idea failed and we stepped aside. We have recorded the loss on the <a href=\"#results\">Results page</a>, next to our wins."
   ],
-  "pair": "TVC:USOIL"
+  "pair": "TVC:USOIL",
+  "result": {
+   "status": "stopped",
+   "date": "2026-12-07",
+   "text": "Price traded below our invalidation level on December 7, 2026."
+  }
  },
  {
   "id": "2026-12-01-wti-crude-oil-lows-swept-buyers-target-the-range-high",

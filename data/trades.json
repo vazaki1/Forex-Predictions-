@@ -8,7 +8,8 @@
     "entry": "83.75 to 85.20 (25% to 50% of the range), after a buy setup",
     "target": "91.00 (1.5 of the Fibonacci)",
     "invalidation": "Below the swing low near 82.30 (0% level)",
-    "post": "2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00"
+    "post": "2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00",
+    "status": "stopped"
   },
   "featured": [
     {
@@ -50,6 +51,28 @@
       "after": "images/2026-12-01-wti-crude-oil-buy-after.webp",
       "aW": 434,
       "aH": 782
+    },
+    {
+      "id": "2026-12-03-wti-crude-oil-buy",
+      "symbol": "WTI crude oil",
+      "tv": "TVC:USOIL",
+      "side": "buy",
+      "kind": "daily",
+      "timeframe": "4-hour chart idea",
+      "opened": "2026-12-03",
+      "closed": "2026-12-07",
+      "entry": 84.48,
+      "stop": 82.3,
+      "target": 91.0,
+      "exit": 82.3,
+      "result": "loss",
+      "r": -1.0,
+      "approx": true,
+      "summary": "We expected a dip into the 25 to 50 percent zone and a buy setup toward 1.5 of the Fibonacci. Price instead traded below the swing low, our invalidation, so the idea failed and we stepped aside. The entry shown is the middle of the planned zone and the result is recorded as a full loss of 1R.",
+      "post": "2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00",
+      "before": "images/2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00.webp",
+      "bW": 434,
+      "bH": 782
     }
   ]
 }
