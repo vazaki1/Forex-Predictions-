@@ -340,6 +340,7 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 <h2>Cookies and advertising</h2>
 <p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the internet.</p>
 <p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are shown a consent banner before personalized ads are served.</p>
+<h2>Monetag in-page notifications</h2><p>We show some ads through Monetag, an advertising network. Monetag’s script runs on this site, may set cookies or similar identifiers, and shows ads as small in-page messages. Monetag has its own privacy policy. You can block these ads with your browser’s content settings or an ad blocker.</p>
 <h2>Third-party content</h2><p>Charts and prices are provided by TradingView, which may set its own cookies. The calendar and heatmaps on the News page load only when you open those tabs. On Federal Reserve meeting days we may show an official Fed video from YouTube. It loads only after you press play, in YouTube’s privacy-enhanced mode, and may set Google cookies. Positioning data comes from the CFTC and is stored on our own server, so your visit is not sent to the CFTC. The News page shows headlines from Finnhub. Story images load directly from the publishers’ servers, which can see your IP address. We ask your browser not to send them a referrer. Affiliate links may set tracking cookies at the partner’s site.</p>
 <h2>Your rights</h2><p>You may ask to see or delete the data we hold about you by emailing <a href="mailto:debtcoin1@gmail.com">debtcoin1@gmail.com</a>.</p></section></div>
 
@@ -636,5 +637,7 @@ Promise.all([fetch("data/posts.json").then(function(r){return r.json()}),fetch("
 addEventListener("hashchange",route);
 // lazy-load the ticker after first paint to protect Core Web Vitals
 (window.requestIdleCallback||setTimeout)(tape);
+/* Monetag in-page push: loads after the page is fully ready, never blocks first paint */
+addEventListener("load",function(){setTimeout(function(){try{var s=document.createElement("script");s.dataset.zone="12443607";s.src="https://nap5k.com/tag.min.js";s.async=true;document.body.appendChild(s)}catch(e){}},2500)});
 </script>
 </body></html>
