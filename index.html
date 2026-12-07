@@ -637,7 +637,7 @@ Promise.all([fetch("data/posts.json").then(function(r){return r.json()}),fetch("
 addEventListener("hashchange",route);
 // lazy-load the ticker after first paint to protect Core Web Vitals
 (window.requestIdleCallback||setTimeout)(tape);
-/* Monetag in-page push: loads after the page is fully ready, never blocks first paint */
-addEventListener("load",function(){setTimeout(function(){try{var s=document.createElement("script");s.dataset.zone="12443607";s.src="https://nap5k.com/tag.min.js";s.async=true;document.body.appendChild(s)}catch(e){}},2500)});
+/* Monetag zones: loads after the page is fully ready, never blocks first paint */
+addEventListener("load",function(){setTimeout(function(){[["12443607","https://nap5k.com/tag.min.js"],["12443652","https://al5sm.com/tag.min.js"]].forEach(function(z){try{var s=document.createElement("script");s.dataset.zone=z[0];s.src=z[1];s.async=true;document.body.appendChild(s)}catch(e){}})},2500)});
 </script>
 </body></html>
