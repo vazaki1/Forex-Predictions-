@@ -13,6 +13,19 @@
   },
   "featured": [
     {
+      "symbol": "Gold",
+      "tv": "TVC:GOLD",
+      "side": "sell",
+      "timeframe": "1-hour chart idea",
+      "date": "2026-12-08",
+      "entry": "After the 3,825.00 swing high is purged and price reverses, or on a break down out of the range",
+      "target": "3,675 (approximate)",
+      "invalidation": "Price takes the 3,825.00 swing high and holds above it",
+      "post": "2026-12-08-gold-the-consolidation-looks-ready-to-reverse-lower",
+      "id": "2026-12-08-gold-sell",
+      "status": "open"
+    },
+    {
       "symbol": "EUR/JPY",
       "tv": "FX:EURJPY",
       "side": "buy",
