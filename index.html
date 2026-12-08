@@ -183,6 +183,8 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{ma
 .how summary{cursor:pointer;font-weight:600;padding:12px 0}
 .how p{margin:8px 0 12px;font-size:15.5px;max-width:68ch}
 @media(max-width:600px){.tlr{margin-left:0;width:100%}}
+#ckbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:560px;margin:0 auto;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+#ckbar p{margin:0;font-size:14.5px;flex:1 1 240px}#ckbar div{display:flex;gap:8px}#ckbar .btn{padding:8px 16px;font-size:15px;cursor:pointer}
 main{min-height:100vh}
 body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.ready) #v-learn section,body:not(.ready) #v-post section,body:not(.ready) #v-results section{visibility:hidden}
 .ntab .prose{margin-bottom:16px}.ntab .prose p{margin:10px 0}
@@ -340,7 +342,7 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 <h2>Cookies and advertising</h2>
 <p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the internet.</p>
 <p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are shown a consent banner before personalized ads are served.</p>
-<h2>Analytics</h2><p>We use Google Tag Manager and Google Analytics to count visits and see which pages people read. They may set cookies and collect your IP address, device and pages viewed. We do not use them to identify you personally. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a> or by blocking cookies in your browser.</p>
+<h2>Analytics and your choice</h2><p>When you first visit, we ask whether you allow analytics and advertising cookies. Nothing from Google Tag Manager, Google Analytics or Monetag loads until you choose Accept, and you can change your mind any time with “Cookie settings” in the footer. We use Google Tag Manager and Google Analytics to count visits and see which pages people read. They may set cookies and collect your IP address, device and pages viewed. We do not use them to identify you personally. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a> or by blocking cookies in your browser.</p>
 <h2>Monetag in-page notifications</h2><p>We show some ads through Monetag, an advertising network. Monetag’s script runs on this site, may set cookies or similar identifiers, and shows ads as small in-page messages. Monetag has its own privacy policy. You can block these ads with your browser’s content settings or an ad blocker.</p>
 <h2>Third-party content</h2><p>Charts and prices are provided by TradingView, which may set its own cookies. The calendar and heatmaps on the News page load only when you open those tabs. On Federal Reserve meeting days we may show an official Fed video from YouTube. It loads only after you press play, in YouTube’s privacy-enhanced mode, and may set Google cookies. Positioning data comes from the CFTC and is stored on our own server, so your visit is not sent to the CFTC. The News page shows headlines from Finnhub. Story images load directly from the publishers’ servers, which can see your IP address. We ask your browser not to send them a referrer. Affiliate links may set tracking cookies at the partner’s site.</p>
 <h2>Your rights</h2><p>You may ask to see or delete the data we hold about you by emailing <a href="mailto:debtcoin1@gmail.com">debtcoin1@gmail.com</a>.</p></section></div>
@@ -406,9 +408,10 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 </main>
 
 <footer><div class="wrap">
-<nav aria-label="Footer"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="#affiliate">Affiliate disclosure</a><a href="#terms">Terms of use</a><a href="#disclaimer">Financial disclaimer</a><a href="mailto:debtcoin1@gmail.com?subject=Message%20from%20the%20Forex%20Predictions%20website">Email</a><a href="https://wa.me/256781001547?text=Hello%2C%20I%20am%20writing%20from%20the%20Forex%20Predictions%20website." target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav aria-label="Footer"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="#" id="ck-open">Cookie settings</a><a href="#affiliate">Affiliate disclosure</a><a href="#terms">Terms of use</a><a href="#disclaimer">Financial disclaimer</a><a href="mailto:debtcoin1@gmail.com?subject=Message%20from%20the%20Forex%20Predictions%20website">Email</a><a href="https://wa.me/256781001547?text=Hello%2C%20I%20am%20writing%20from%20the%20Forex%20Predictions%20website." target="_blank" rel="noopener">WhatsApp</a></nav>
 <p>© 2026 Forex Predictions, a website of Raevpep Nyombi Kin Investment LTD, P.O. Box 221366, Masaka, Uganda.</p>
 <p>Trading carries a high risk of loss. Content is educational, not financial advice. Some links are affiliate links. <a href="#disclaimer">Read the full disclaimer</a>.</p></div></footer>
+<div id="ckbar" role="dialog" aria-label="Cookie consent" hidden><p>We use cookies for analytics and ads, which help keep this site free. Choose whether to allow them. See our <a href="#privacy">privacy policy</a>.</p><div><button class="btn" id="ck-yes" type="button">Accept</button><button class="btn alt" id="ck-no" type="button">Reject</button></div></div>
 
 <script>
 var POSTS=[],GUIDES=[],TRADES={daily:null,featured:[]},ready=false;
@@ -638,10 +641,18 @@ Promise.all([fetch("data/posts.json").then(function(r){return r.json()}),fetch("
 addEventListener("hashchange",route);
 // lazy-load the ticker after first paint to protect Core Web Vitals
 (window.requestIdleCallback||setTimeout)(tape);
-/* Google Tag Manager (GTM-WJ584VVL): standard start event, loaded after page load */
-window.dataLayer=window.dataLayer||[];
-addEventListener("load",function(){setTimeout(function(){try{dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-WJ584VVL";document.body.appendChild(s)}catch(e){}},1500)});
-/* Monetag zones: loads after the page is fully ready, never blocks first paint */
-addEventListener("load",function(){setTimeout(function(){[["12443607","https://nap5k.com/tag.min.js"],["12443652","https://al5sm.com/tag.min.js"]].forEach(function(z){try{var s=document.createElement("script");s.dataset.zone=z[0];s.src=z[1];s.async=true;document.body.appendChild(s)}catch(e){}})},2500)});
+/* Cookie consent: Analytics (GTM) and Monetag load only after the visitor accepts */
+var CK="fp_consent",tagsOn=false;
+function ckGet(){try{return localStorage.getItem(CK)}catch(e){return null}}
+function ckSet(v){try{localStorage.setItem(CK,v)}catch(e){}}
+function loadTags(){if(tagsOn)return;tagsOn=true;window.dataLayer=window.dataLayer||[];
+try{dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtm.js?id=GTM-WJ584VVL";document.body.appendChild(g)}catch(e){}
+[["12443607","https://nap5k.com/tag.min.js"],["12443652","https://al5sm.com/tag.min.js"]].forEach(function(z){try{var s=document.createElement("script");s.dataset.zone=z[0];s.src=z[1];s.async=true;document.body.appendChild(s)}catch(e){}})}
+function ckBar(show){var b=$("#ckbar");b.hidden=!show}
+function ckChoose(v){ckSet(v);ckBar(false);if(v=="yes")setTimeout(loadTags,300)}
+$("#ck-yes").addEventListener("click",function(){ckChoose("yes")});
+$("#ck-no").addEventListener("click",function(){ckChoose("no")});
+$("#ck-open").addEventListener("click",function(e){e.preventDefault();ckBar(true)});
+addEventListener("load",function(){setTimeout(function(){var c=ckGet();if(c=="yes")loadTags();else if(c!="no")ckBar(true)},1500)});
 </script>
 </body></html>
