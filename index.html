@@ -342,7 +342,7 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 <h2>Cookies and advertising</h2>
 <p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the internet.</p>
 <p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are shown a consent banner before personalized ads are served.</p>
-<h2>Analytics and your choice</h2><p>When you first visit, we ask whether you allow analytics and advertising cookies. Nothing from Google Tag Manager, Google Analytics or Monetag loads until you choose Accept, and you can change your mind any time with “Cookie settings” in the footer. We use Google Tag Manager and Google Analytics to count visits and see which pages people read. They may set cookies and collect your IP address, device and pages viewed. We do not use them to identify you personally. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a> or by blocking cookies in your browser.</p>
+<h2>Analytics and your choice</h2><p>When you first visit, we ask whether you allow analytics and advertising cookies. Analytics storage and Monetag stay off until you choose Accept, and you can change your mind any time with “Cookie settings” in the footer. We use Google Tag Manager and Google Analytics to count visits and see which pages people read. They may set cookies and collect your IP address, device and pages viewed. We do not use them to identify you personally. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a> or by blocking cookies in your browser.</p>
 <h2>Monetag in-page notifications</h2><p>We show some ads through Monetag, an advertising network. Monetag’s script runs on this site, may set cookies or similar identifiers, and shows ads as small in-page messages. Monetag has its own privacy policy. You can block these ads with your browser’s content settings or an ad blocker.</p>
 <h2>Third-party content</h2><p>Charts and prices are provided by TradingView, which may set its own cookies. The calendar and heatmaps on the News page load only when you open those tabs. On Federal Reserve meeting days we may show an official Fed video from YouTube. It loads only after you press play, in YouTube’s privacy-enhanced mode, and may set Google cookies. Positioning data comes from the CFTC and is stored on our own server, so your visit is not sent to the CFTC. The News page shows headlines from Finnhub. Story images load directly from the publishers’ servers, which can see your IP address. We ask your browser not to send them a referrer. Affiliate links may set tracking cookies at the partner’s site.</p>
 <h2>Your rights</h2><p>You may ask to see or delete the data we hold about you by emailing <a href="mailto:debtcoin1@gmail.com">debtcoin1@gmail.com</a>.</p></section></div>
@@ -641,18 +641,21 @@ Promise.all([fetch("data/posts.json").then(function(r){return r.json()}),fetch("
 addEventListener("hashchange",route);
 // lazy-load the ticker after first paint to protect Core Web Vitals
 (window.requestIdleCallback||setTimeout)(tape);
-/* Cookie consent: Analytics (GTM) and Monetag load only after the visitor accepts */
-var CK="fp_consent",tagsOn=false;
+/* Cookie consent (Google Consent Mode): GTM loads for everyone with storage denied; Analytics storage and Monetag switch on only after Accept */
+var CK="fp_consent",tagsOn=false,gtmOn=false;
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 function ckGet(){try{return localStorage.getItem(CK)}catch(e){return null}}
 function ckSet(v){try{localStorage.setItem(CK,v)}catch(e){}}
-function loadTags(){if(tagsOn)return;tagsOn=true;window.dataLayer=window.dataLayer||[];
-try{dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtm.js?id=GTM-WJ584VVL";document.body.appendChild(g)}catch(e){}
+function ckState(v){var s=v?"granted":"denied";return{ad_storage:s,analytics_storage:s,ad_user_data:s,ad_personalization:s}}
+var d0=ckState(ckGet()=="yes");d0.wait_for_update=500;gtag("consent","default",d0);
+function loadGtm(){if(gtmOn)return;gtmOn=true;try{dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtm.js?id=GTM-WJ584VVL";document.body.appendChild(g)}catch(e){}}
+function loadTags(){if(tagsOn)return;tagsOn=true;
 [["12443607","https://nap5k.com/tag.min.js"],["12443652","https://al5sm.com/tag.min.js"]].forEach(function(z){try{var s=document.createElement("script");s.dataset.zone=z[0];s.src=z[1];s.async=true;document.body.appendChild(s)}catch(e){}})}
 function ckBar(show){var b=$("#ckbar");b.hidden=!show}
-function ckChoose(v){ckSet(v);ckBar(false);if(v=="yes")setTimeout(loadTags,300)}
+function ckChoose(v){ckSet(v);ckBar(false);gtag("consent","update",ckState(v=="yes"));loadGtm();if(v=="yes")setTimeout(loadTags,300)}
 $("#ck-yes").addEventListener("click",function(){ckChoose("yes")});
 $("#ck-no").addEventListener("click",function(){ckChoose("no")});
 $("#ck-open").addEventListener("click",function(e){e.preventDefault();ckBar(true)});
-addEventListener("load",function(){setTimeout(function(){var c=ckGet();if(c=="yes")loadTags();else if(c!="no")ckBar(true)},1500)});
+addEventListener("load",function(){setTimeout(function(){var c=ckGet();loadGtm();if(c=="yes")loadTags();else if(c!="no")ckBar(true)},1500)});
 </script>
 </body></html>
