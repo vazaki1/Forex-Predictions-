@@ -185,6 +185,10 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{ma
 @media(max-width:600px){.tlr{margin-left:0;width:100%}}
 #ckbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:560px;margin:0 auto;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
 #ckbar p{margin:0;font-size:14.5px;flex:1 1 240px}#ckbar div{display:flex;gap:8px}#ckbar .btn{padding:8px 16px;font-size:15px;cursor:pointer}
+.share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.share b{font-size:14px;color:var(--muted);margin-right:4px}
+.share a,.share button{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14.5px;color:var(--text);background:var(--bg);text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--brand);color:var(--brand)}
 main{min-height:100vh}
 body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.ready) #v-learn section,body:not(.ready) #v-post section,body:not(.ready) #v-results section{visibility:hidden}
 .ntab .prose{margin-bottom:16px}.ntab .prose p{margin:10px 0}
@@ -433,13 +437,17 @@ $("#chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;sym
 $("#q").oninput=function(e){list(e.target.value)};
 function figs(p){return p.images&&p.images.length?p.images:(p.image?[{src:p.image,w:p.imageW,h:p.imageH,alt:p.imageAlt}]:[])}
 function fig(i,p,first){return '<figure'+(i.w>i.h?' class="wide"':'')+'><img src="'+esc(i.src)+'" alt="'+esc(i.alt||p.title)+'" width="'+(i.w||1600)+'" height="'+(i.h||1000)+'" decoding="async"'+(first?' fetchpriority="high"':' loading="lazy"')+'>'+(i.caption?'<figcaption>'+esc(i.caption)+'</figcaption>':'')+'</figure>'}
+function shareBar(p){var u="https://forexpredictions.online/#post-"+p.id,e=encodeURIComponent(u),t=encodeURIComponent(p.title);
+return'<div class="share" aria-label="Share this article"><b>Share</b><a href="https://twitter.com/intent/tweet?url='+e+'&text='+t+'" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/sharer/sharer.php?u='+e+'" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text='+t+'%20'+e+'" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.reddit.com/submit?url='+e+'&title='+t+'" target="_blank" rel="noopener">Reddit</a><button type="button" data-copy="'+esc(u)+'">Copy link</button></div>'}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-copy]");if(!b)return;var u=b.getAttribute("data-copy"),done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy link"},1800)};
+try{navigator.clipboard.writeText(u).then(done,function(){prompt("Copy this link",u)})}catch(x){prompt("Copy this link",u)}});
 function post(id){if(!ready)return;var p=POSTS.filter(function(x){return x.id==id})[0];if(!p)return location.hash="#home";document.title=p.title+" – Forex Predictions";
 var im=figs(p),used={1:1};
 var hero=im.length?fig(im[0],p,true):'<div class="art" style="margin-top:20px">'+art(p.art||["#6d1a2e","#1a0a10"])+'</div>';
 var acts=(p.pair?'<a class="btn" href="#chart-'+esc(p.pair)+'">Open live chart</a>':'')+(p.pdf?'<a class="btn" href="'+esc(p.pdf)+'" target="_blank" rel="noopener">Read the strategy PDF</a>':'');
 var body=p.body.map(function(x){var m=/^\[image:(\d+)\]$/.exec(x);if(m){var i=im[m[1]-1];if(i&&!used[m[1]]){used[m[1]]=1;return fig(i,p)}return ""}return x.indexOf("<!--")==0?x:'<p>'+x+'</p>'}).join("");
 var rest=im.map(function(i,k){return used[k+1]?"":fig(i,p)}).join("");
-$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.result?'<div class="note '+(p.result.status=="hit"?"win":p.result.status=="stopped"?"loss":"")+'"><b>Result: '+(STXT[p.result.status]||"")+'.</b> '+esc(p.result.text||"")+' <a href="#results">See all results</a></div>':'')+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice. <a href="#disclaimer">Read the full disclaimer</a>.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
+$("#article").innerHTML='<div class="meta">'+esc(p.category)+' · '+fmt(p.date)+'</div><h1 style="font-size:40px">'+esc(p.title)+'</h1>'+(p.result?'<div class="note '+(p.result.status=="hit"?"win":p.result.status=="stopped"?"loss":"")+'"><b>Result: '+(STXT[p.result.status]||"")+'.</b> '+esc(p.result.text||"")+' <a href="#results">See all results</a></div>':'')+(p.affiliate?'<div class="note">Disclosure: this article contains affiliate links. We may earn a commission at no extra cost to you. <a href="#affiliate">Learn more</a>.</div>':'')+hero+(acts?'<div class="actions">'+acts+'</div>':'')+body+rest+shareBar(p)+'<div class="ad">Ad slot</div><div class="note"><b>Risk warning.</b> Trading carries a high risk of loss. This is not financial advice. <a href="#disclaimer">Read the full disclaimer</a>.</div><div class="author"><div class="av">FP</div><div><b>Forex Predictions Editorial</b><br>Market writer and trader. Reviewed before publishing.</div></div>'}
 function route(){var h=(location.hash||"#home").slice(1),v=h,pid,tab="headlines";
 if(h.indexOf("post-")==0){pid=h.slice(5);v="post"}
 else if(h.indexOf("news-")==0){tab=h.slice(5);v="news"}
