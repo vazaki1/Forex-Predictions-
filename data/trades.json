@@ -36,7 +36,7 @@
       "invalidation": "Below the swing low near 173.45",
       "post": "2026-12-07-eur-jpy-buyers-defend-the-breaker-block-175-50-in-sight",
       "id": "2026-12-07-eur-jpy-buy",
-      "status": "open"
+      "status": "hit"
     }
   ],
   "history": [
@@ -86,6 +86,31 @@
       "before": "images/2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00.webp",
       "bW": 434,
       "bH": 782
+    },
+    {
+      "id": "2026-12-07-eur-jpy-buy",
+      "symbol": "EUR/JPY",
+      "tv": "FX:EURJPY",
+      "side": "buy",
+      "kind": "intraday",
+      "timeframe": "1-hour chart idea",
+      "opened": "2026-12-07",
+      "closed": "2026-12-09",
+      "entry": 174.35,
+      "stop": 173.45,
+      "target": 175.5,
+      "exit": 175.26,
+      "result": "win",
+      "r": 1.01,
+      "approx": true,
+      "summary": "Buyers kept defending the breaker block and price rallied for two days, reaching about 175.26. That is just short of the 175.50 swing high we targeted, so the result is recorded at the level shown on the chart. The entry is the price when the idea was published.",
+      "post": "2026-12-07-eur-jpy-buyers-defend-the-breaker-block-175-50-in-sight",
+      "before": "images/2026-12-07-eur-jpy-buyers-defend-the-breaker-block-175-50-in-sight.webp",
+      "bW": 434,
+      "bH": 783,
+      "after": "images/2026-12-07-eur-jpy-buy-after.webp",
+      "aW": 434,
+      "aH": 783
     }
   ]
 }
