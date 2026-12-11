@@ -23,7 +23,7 @@
       "invalidation": "Price takes the 3,825.00 swing high and holds above it",
       "post": "2026-12-08-gold-the-consolidation-looks-ready-to-reverse-lower",
       "id": "2026-12-08-gold-sell",
-      "status": "open"
+      "status": "hit"
     },
     {
       "symbol": "EUR/JPY",
@@ -110,6 +110,31 @@
       "bH": 783,
       "after": "images/2026-12-07-eur-jpy-buy-after.webp",
       "aW": 434,
+      "aH": 783
+    },
+    {
+      "id": "2026-12-08-gold-sell",
+      "symbol": "Gold",
+      "tv": "TVC:GOLD",
+      "side": "sell",
+      "kind": "intraday",
+      "timeframe": "1-hour chart idea",
+      "opened": "2026-12-08",
+      "closed": "2026-12-11",
+      "entry": 3825.0,
+      "stop": 3855.0,
+      "target": 3675.0,
+      "exit": 3675.0,
+      "result": "win",
+      "r": 5.0,
+      "approx": true,
+      "summary": "Price took the 3,825 swing high, spiked to about 3,853, then reversed and fell to the 3,675 area we marked and below, to about 3,640. Entry and stop are estimates: we assumed a sell back below the 3,825 high and a stop just above the purge high near 3,855, so the R figure is approximate.",
+      "post": "2026-12-08-gold-the-consolidation-looks-ready-to-reverse-lower",
+      "before": "images/2026-12-08-gold-the-consolidation-looks-ready-to-reverse-lower.webp",
+      "bW": 433,
+      "bH": 783,
+      "after": "images/2026-12-08-gold-sell-after.webp",
+      "aW": 433,
       "aH": 783
     }
   ]

@@ -25,9 +25,15 @@
    "<b>Two ways in.</b> The cleaner version is a purge. Price takes the swing high at 3,825.00, which clears the buy stops sitting above it, and then reverses sharply. We would love to see that. But we do not need it. If price breaks down out of the range without taking the high, we treat that as the same reversal continuing, and we still look for sells.",
    "<b>Target.</b> The arrow points to the area near 3,675.",
    "<b>Invalidation.</b> The idea is wrong if price takes the 3,825.00 swing high and then holds above it instead of reversing. In that case buyers are still in control and we step aside.",
-   "The levels are read from the chart, so treat them as approximate. This is one idea, not a guarantee, and it is not financial advice. Read our <a href=\"#disclaimer\">disclaimer</a>."
+   "The levels are read from the chart, so treat them as approximate. This is one idea, not a guarantee, and it is not financial advice. Read our <a href=\"#disclaimer\">disclaimer</a>.",
+   "<b>Update, December 11, 2026: the idea worked.</b> Gold took the 3,825 swing high, spiked to about 3,853, then reversed and fell through our 3,675 target to about 3,640. We have recorded it on the <a href=\"#results\">Results page</a> with the before and after charts."
   ],
-  "pair": "TVC:GOLD"
+  "pair": "TVC:GOLD",
+  "result": {
+   "status": "hit",
+   "date": "2026-12-11",
+   "text": "Price reversed after taking the 3,825 high and reached our 3,675 target on December 11, 2026."
+  }
  },
  {
   "id": "2026-12-07-eur-jpy-buyers-defend-the-breaker-block-175-50-in-sight",
