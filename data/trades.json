@@ -13,6 +13,19 @@
   },
   "featured": [
     {
+      "symbol": "AUD/NZD",
+      "tv": "FX:AUDNZD",
+      "side": "sell",
+      "timeframe": "Daily chart idea",
+      "date": "2026-12-11",
+      "entry": "Intraday sell setups on a lower timeframe, on a bounce from about 1.2140 toward 1.2175",
+      "target": "1.2025 (the low, sell-side liquidity)",
+      "invalidation": "Price trades above the swing high near 1.2290",
+      "post": "2026-12-11-aud-nzd-sellers-target-the-liquidity-under-the-low",
+      "id": "2026-12-11-aud-nzd-sell",
+      "status": "open"
+    },
+    {
       "symbol": "Gold",
       "tv": "TVC:GOLD",
       "side": "sell",
