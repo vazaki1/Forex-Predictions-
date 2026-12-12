@@ -1,15 +1,14 @@
 {
   "daily": {
-    "symbol": "WTI crude oil",
-    "tv": "TVC:USOIL",
+    "symbol": "Ethereum (ETH/USD)",
+    "tv": "BITSTAMP:ETHUSD",
     "side": "buy",
-    "timeframe": "4-hour chart idea",
-    "date": "2026-12-03",
-    "entry": "83.75 to 85.20 (25% to 50% of the range), after a buy setup",
-    "target": "91.00 (1.5 of the Fibonacci)",
-    "invalidation": "Below the swing low near 82.30 (0% level)",
-    "post": "2026-12-03-wti-crude-oil-we-want-to-buy-the-pullback-toward-91-00",
-    "status": "stopped"
+    "timeframe": "Long-term swing idea (12-month chart)",
+    "date": "2026-12-12",
+    "entry": "Not yet. We wait for a buy setup on the lower charts",
+    "target": "5,000 and above",
+    "invalidation": "Price takes the point of no return near 887",
+    "post": "2026-12-12-ethereum-a-long-term-buy-idea-toward-5-000-and-above"
   },
   "featured": [
     {
