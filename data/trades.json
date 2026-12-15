@@ -22,7 +22,7 @@
       "invalidation": "Price trades above the swing high near 1.2290",
       "post": "2026-12-11-aud-nzd-sellers-target-the-liquidity-under-the-low",
       "id": "2026-12-11-aud-nzd-sell",
-      "status": "open"
+      "status": "hit"
     },
     {
       "symbol": "Gold",
@@ -147,6 +147,31 @@
       "bH": 783,
       "after": "images/2026-12-08-gold-sell-after.webp",
       "aW": 433,
+      "aH": 783
+    },
+    {
+      "id": "2026-12-11-aud-nzd-sell",
+      "symbol": "AUD/NZD",
+      "tv": "FX:AUDNZD",
+      "side": "sell",
+      "kind": "intraday",
+      "timeframe": "Daily chart idea",
+      "opened": "2026-12-11",
+      "closed": "2026-12-15",
+      "entry": 1.215,
+      "stop": 1.229,
+      "target": 1.2025,
+      "exit": 1.2025,
+      "result": "win",
+      "r": 0.89,
+      "approx": true,
+      "summary": "Sellers stayed in control. Price bounced twice, turned down, and fell through the sell-side liquidity at the low near 1.2025, trading to about 1.2015. Entry and stop are estimates: we assumed a sell on the bounce near 1.2150 and a stop above the swing high at 1.2290, so the R figure is approximate.",
+      "post": "2026-12-11-aud-nzd-sellers-target-the-liquidity-under-the-low",
+      "before": "images/2026-12-11-aud-nzd-sellers-target-the-liquidity-under-the-low.webp",
+      "bW": 434,
+      "bH": 783,
+      "after": "images/2026-12-11-aud-nzd-sell-after.webp",
+      "aW": 434,
       "aH": 783
     }
   ]

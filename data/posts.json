@@ -83,9 +83,15 @@
    "<b>How we plan to trade it.</b> This is a daily chart, so it shows the bigger direction, not the entry. We look for intraday sell setups on a lower timeframe, such as a bounce that fails and turns down, and we do not sell blindly into the current move.",
    "<b>Target.</b> The low near 1.2025, where the sell-side liquidity sits.",
    "<b>Invalidation.</b> The idea is wrong if price trades back above the swing high near 1.2290. That would mean buyers have taken back control.",
-   "The levels are read from the chart, so treat them as approximate. This is one idea, not a guarantee, and it is not financial advice. Read our <a href=\"#disclaimer\">disclaimer</a>."
+   "The levels are read from the chart, so treat them as approximate. This is one idea, not a guarantee, and it is not financial advice. Read our <a href=\"#disclaimer\">disclaimer</a>.",
+   "<b>Update, December 15, 2026: target reached.</b> Price bounced, turned down and took the sell-side liquidity under the low near 1.2025, trading to about 1.2015. We have recorded it on the <a href=\"#results\">Results page</a> with the before and after charts."
   ],
-  "pair": "FX:AUDNZD"
+  "pair": "FX:AUDNZD",
+  "result": {
+   "status": "hit",
+   "date": "2026-12-15",
+   "text": "Price reached our target at the low near 1.2025 on December 15, 2026."
+  }
  },
  {
   "id": "2026-12-08-gold-the-consolidation-looks-ready-to-reverse-lower",
