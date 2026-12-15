@@ -48,8 +48,8 @@ h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:99px;font-size:15px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .ctools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
-.ctools button,.ctools a{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14.5px;color:var(--text);background:var(--bg);text-decoration:none;cursor:pointer}
-.ctools button:hover,.ctools a:hover{border-color:var(--brand);color:var(--brand)}
+.ctools button{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14.5px;color:var(--text);background:var(--bg);text-decoration:none;cursor:pointer}
+.ctools button:hover{border-color:var(--brand);color:var(--brand)}
 .ctools .fine{margin:0;flex:1 1 260px}
 .chartbox.tall{height:760px}
 .chartbox.full{position:fixed;inset:0;z-index:80;height:auto;border:0;border-radius:0;background:var(--bg)}
@@ -265,7 +265,7 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 <div class="csearch"><input id="cs" type="search" placeholder="Search: gold, EURUSD, bitcoin, AAPL" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cs-list" aria-label="Search markets"><ul id="cs-list" role="listbox" hidden></ul></div>
 <p class="fine" id="cs-note" role="status" style="margin:0 0 6px"></p>
 <div class="chips" id="chips"></div>
-<div class="ctools"><button type="button" id="c-tall" aria-pressed="false">Taller chart</button><button type="button" id="c-full">Full screen</button><a id="tvlink" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open on TradingView</a><span class="fine">Zoom: scroll or pinch on the chart. Drag the price or time axis to stretch it. Drawing tools are on the left.</span></div>
+<div class="ctools"><button type="button" id="c-tall" aria-pressed="false">Taller chart</button><button type="button" id="c-full">Full screen</button><span class="fine">Zoom: scroll or pinch on the chart. Drag the price or time axis to stretch it. Drawing tools are on the left.</span></div>
 <div class="chartbox" id="chart"></div>
 <div class="ad" aria-label="Advertisement">Ad slot</div></section></div>
 
@@ -441,7 +441,7 @@ var sym="FX:EURUSD",loaded={};
 function cFull(on){var c=$("#chart"),b=$("#cfx");c.classList.toggle("full",on);document.body.style.overflow=on?"hidden":"";if(on&&!b){b=document.createElement("button");b.id="cfx";b.type="button";b.textContent="Close full screen";b.onclick=function(){cFull(false)};document.body.appendChild(b)}if(b)b.hidden=!on}
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&$("#chart").classList.contains("full"))cFull(false)});
 document.addEventListener("click",function(e){var t=e.target;if(t.id=="c-full")cFull(true);if(t.id=="c-tall"){var on=$("#chart").classList.toggle("tall");t.setAttribute("aria-pressed",on);t.textContent=on?"Normal size":"Taller chart"}});
-function chart(){widget($("#chart"),"advanced-chart",{autosize:true,symbol:sym,interval:"60",timezone:"Etc/UTC",style:"1",locale:"en",allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,save_image:true,details:false,hotlist:false,calendar:false,support_host:"https://www.tradingview.com"});var l=$("#tvlink");if(l)l.href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent(sym)}
+function chart(){widget($("#chart"),"advanced-chart",{autosize:true,symbol:sym,interval:"60",timezone:"Etc/UTC",style:"1",locale:"en",allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,save_image:true,details:false,hotlist:false,calendar:false,support_host:"https://www.tradingview.com"})}
 function tape(){widget($("#tape"),"ticker-tape",{symbols:[{proName:"FX:EURUSD",title:"EUR/USD"},{proName:"FX:GBPUSD",title:"GBP/USD"},{proName:"FX:USDJPY",title:"USD/JPY"},{proName:"OANDA:XAUUSD",title:"Gold"},{proName:"BITSTAMP:BTCUSD",title:"BTC"},{proName:"BITSTAMP:ETHUSD",title:"ETH"}],showSymbolLogo:false,displayMode:"adaptive",locale:"en"})}
 function chips(){$("#chips").innerHTML=PAIRS.map(function(p){return '<button class="chip" data-s="'+p[1]+'" aria-pressed="'+(p[1]==sym)+'">'+p[0]+'</button>'}).join("")}
 $("#chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;sym=b.dataset.s;chips();chart()};
