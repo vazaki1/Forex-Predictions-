@@ -60,3 +60,11 @@ TradingView news timeline automatically.
 - `data/posts.json`, `data/guides.json` – content
 - `images/`, `guides/` – uploads
 - `ads.txt`, `robots.txt`, `sitemap.xml`, `vercel.json` – AdSense and SEO setup
+
+## Real page for every post (important)
+
+Every post has its own page at `/post/<id>`, built from `data/posts.json` by:
+
+    python3 tools/build_pages.py
+
+Run it after **any** change to `data/posts.json` (adding a post, recording a result, editing text). It rewrites `post/*.html` and `sitemap.xml`, and needs `pip install playwright` with Chromium installed. Commit the `post/` folder and `sitemap.xml` together with your change. Old `#post-<id>` links still work.
