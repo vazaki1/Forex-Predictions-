@@ -12,6 +12,19 @@
   },
   "featured": [
     {
+      "symbol": "US100 (Nasdaq 100)",
+      "tv": "TVC:NDX",
+      "side": "buy",
+      "timeframe": "Weekly chart idea",
+      "date": "2026-12-20",
+      "entry": "Buy dips into the blue zone near 26,350 to 27,100, or on strength",
+      "target": "31,336 (all-time high)",
+      "invalidation": "Price falls below the swing low near 25,500",
+      "post": "2026-12-20-us100-we-expect-a-new-all-time-high-toward-31-336",
+      "id": "2026-12-20-us100-nasdaq-100-buy",
+      "status": "open"
+    },
+    {
       "symbol": "AUD/NZD",
       "tv": "FX:AUDNZD",
       "side": "sell",
