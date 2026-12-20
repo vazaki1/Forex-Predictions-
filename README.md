@@ -68,3 +68,7 @@ Every post has its own page at `/post/<id>`, built from `data/posts.json` by:
     python3 tools/build_pages.py
 
 Run it after **any** change to `data/posts.json` (adding a post, recording a result, editing text). It rewrites `post/*.html` and `sitemap.xml`, and needs `pip install playwright` with Chromium installed. Commit the `post/` folder and `sitemap.xml` together with your change. Old `#post-<id>` links still work.
+
+## Stock market news (Marketaux)
+
+The News page has a scrolling stock headline ticker and a Stocks tab with image highlights and sentiment. They are served by `api/stocks.js`, which reads the key from the `MARKETAUX_KEY` environment variable. Add it in Vercel: Project, Settings, Environment Variables, name `MARKETAUX_KEY`, your Marketaux API token (all environments), then redeploy. The key must never be written into the repo. Responses are cached for 30 minutes so the free quota is not used up. Without the key the ticker hides itself and the Stocks tab says news is unavailable.

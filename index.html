@@ -210,6 +210,25 @@ figure{margin:24px auto;max-width:440px}figure.wide{max-width:none}figure img{ma
 .xcta p{margin:0;flex:1 1 260px;font-size:15px}.xcta .xb{display:flex;gap:8px;flex-wrap:wrap}
 .xcta .fine{flex-basis:100%;margin:0}
 @media(max-width:600px){#tmenu summary span{display:none}#tmenu summary{padding:8px 10px}}
+.stkr{display:flex;align-items:center;height:42px;margin:10px 0 0;border:1px solid var(--line);border-radius:99px;background:var(--surface);overflow:hidden}
+.stkr-l{flex:none;padding:0 14px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-ink);background:var(--brand);height:100%;display:flex;align-items:center}
+.stkr-v{flex:1;min-width:0;overflow:hidden;position:relative;height:100%;display:flex;align-items:center}
+.stkr-m{padding:0 14px;font-size:14px;color:var(--muted)}
+.stkr-t{display:flex;flex:none;white-space:nowrap;animation:stk var(--dur,90s) linear infinite}
+.stkr-v:hover .stkr-t,.stkr-v:focus-within .stkr-t{animation-play-state:paused}
+.stkr-t a{display:inline-flex;align-items:center;gap:8px;padding:0 22px;font-size:14.5px;color:var(--text);text-decoration:none;height:42px}
+.stkr-t a:hover{text-decoration:underline}
+.stkr-t i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.stkr-t i.p{background:var(--up)}.stkr-t i.n{background:var(--down)}
+.stkr-t em{font-style:normal;color:var(--muted);font-size:13px}
+@keyframes stk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.stkr-v{overflow-x:auto}.stkr-t{animation:none}}
+.sent{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--surface);color:var(--muted)}
+.sent i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.sent.p{color:var(--up)}.sent.p i{background:var(--up)}.sent.n{color:var(--down)}.sent.n i{background:var(--down)}
+.syms{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.syms span{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--muted)}
+#sgrid .nimg img{position:relative;z-index:1}
+.sph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--brand),#1a0a10);color:#fff;font-weight:700;font-size:22px;letter-spacing:.04em}
 main{min-height:100vh}
 body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.ready) #v-learn section,body:not(.ready) #v-post section,body:not(.ready) #v-results section{visibility:hidden}
 .ntab .prose{margin-bottom:16px}.ntab .prose p{margin:10px 0}
@@ -286,8 +305,11 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 
 <!-- NEWS -->
 <div class="view" id="v-news"><section><h2>Market news and tools</h2>
+<div class="stkr" id="stkr" aria-label="Stock market headlines"><span class="stkr-l">Stocks</span><div class="stkr-v" id="stkrv"><span class="stkr-m">Loading stock headlines</span></div></div>
 <div id="outlook"></div>
-<div class="ntabs" role="group" aria-label="News sections"><a data-t="headlines" href="#news">Headlines</a><a data-t="calendar" href="#news-calendar">Calendar</a><a data-t="cot" id="tab-cot" href="#news-cot" hidden>Positioning</a><a data-t="fed" href="#news-fed">Fed</a><a data-t="heat" href="#news-heat">Heatmaps</a></div>
+<div class="ntabs" role="group" aria-label="News sections"><a data-t="headlines" href="#news">Headlines</a><a data-t="calendar" href="#news-calendar">Calendar</a><a data-t="cot" id="tab-cot" href="#news-cot" hidden>Positioning</a><a data-t="stocks" href="#news-stocks">Stocks</a><a data-t="fed" href="#news-fed">Fed</a><a data-t="heat" href="#news-heat">Heatmaps</a></div>
+
+<div class="ntab" id="nt-stocks"><h3 style="font-size:22px;margin:4px 0 4px">Stock market highlights</h3><p class="fine" style="margin:0 0 14px">Latest company and market stories, with a sentiment reading for each.</p><div class="ngrid" id="sgrid" aria-busy="true"></div><p class="fine" id="scredit">Stock news from Marketaux. Headlines and images belong to the original publishers, and each story opens on their website. Sentiment is an automatic reading of the article, not advice. Educational only. Read our <a href="#disclaimer">financial disclaimer</a>.</p></div>
 
 <div class="ntab on" id="nt-headlines">
 <div id="nlive"><div class="hs" id="hs" role="region" aria-roledescription="carousel" aria-label="Top stories"><div class="slides" id="slides" aria-live="off"><div class="slide sk"></div></div><div class="hs-ctl" id="hsctl"></div><div class="hs-nav" id="hsnav" hidden><button type="button" id="hsprev" aria-label="Previous story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="hsnext" aria-label="Next story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div>
@@ -631,8 +653,19 @@ $("#rstats").innerHTML='<div class="qs">'+T.map(function(x){return'<div class="q
 $("#rcharts").innerHTML='<div class="rch"><div class="cc"><h3>Outcomes</h3><p>How the closed trades ended.</p>'+dn(o)+'</div><div class="cc"><h3>Running total in R</h3><p>Total result after each trade. Higher and steadier is better.</p><div id="c-eq"></div></div><div class="cc"><h3>Result of each trade</h3><p>Each bar is one trade, in R, in the order they closed.</p><div id="c-bars"></div></div><div class="cc"><h3>By market and direction</h3><p>Wins, losses and total R.</p><div class="mh">Market</div>'+grp(o.h,function(t){return t.symbol},function(k){return k})+'<div class="mh">Direction</div>'+grp(o.h,function(t){return t.side=="sell"?"sell":"buy"},function(k){return k=="buy"?"Buy ideas":"Sell ideas"})+"</div></div>";
 $("#rlog").innerHTML=o.h.slice().reverse().map(logItem).join("");resultsCharts()}
 var rrt;addEventListener("resize",function(){clearTimeout(rrt);rrt=setTimeout(resultsCharts,150)});
-var TABS=["headlines","calendar","cot","fed","heat"];
-function newsTab(t){
+var STK=null,stkState=0;
+function sentOf(m){return m==null?"":m>.15?"p":m<-.15?"n":""}
+function sentLbl(m){return m==null?"":m>.15?"Positive":m<-.15?"Negative":"Neutral"}
+function ago(s){var m=Math.max(1,Math.round((Date.now()/1000-s)/60));return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
+function stocksInit(){if(stkState)return;stkState=1;var o={};if(window.AbortSignal&&AbortSignal.timeout)o.signal=AbortSignal.timeout(10000);
+fetch("api/stocks",o).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.items||!d.items.length)throw 0;STK=d.items;stkState=2;stocksDraw()}).catch(function(){stkState=3;$("#stkr").hidden=true;$("#sgrid").setAttribute("aria-busy","false");$("#sgrid").innerHTML='<p class="fine">Stock news is not available right now. Please check back soon.</p>';$("#scredit").hidden=true})}
+function stocksDraw(){var its=STK,tk="";its.forEach(function(x){tk+='<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer"><i class="'+sentOf(x.m)+'"></i>'+esc(x.t)+' <em>'+esc(x.src)+'</em></a>'});
+var v=$("#stkrv");v.innerHTML='<div class="stkr-t" id="stkrt">'+tk+tk+"</div>";var t=$("#stkrt");t.style.setProperty("--dur",Math.max(40,its.length*9)+"s");
+$("#sgrid").setAttribute("aria-busy","false");
+$("#sgrid").innerHTML=its.map(function(x,k){var img=x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':"";
+return'<a class="ncard'+(k==0?" wide":"")+'" href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer"><div class="nimg"><div class="sph">'+esc((x.y&&x.y[0])||"NEWS")+"</div>"+img+'</div><div class="nbody"><div class="tag">'+esc(x.src)+" · "+ago(x.d)+(x.m!=null?' · <span class="sent '+sentOf(x.m)+'"><i></i>'+sentLbl(x.m)+"</span>":"")+"</div><h3>"+esc(x.t)+"</h3>"+(k==0&&x.s?"<p>"+esc(x.s)+"</p>":"")+(x.y&&x.y.length?'<div class="syms">'+x.y.map(function(s){return"<span>"+esc(s)+"</span>"}).join("")+"</div>":"")+"</div></a>"}).join("")}
+var TABS=["headlines","calendar","cot","fed","heat","stocks"];
+function newsTab(t){stocksInit();
 if(TABS.indexOf(t)<0||(t=="cot"&&$("#tab-cot").hidden))t="headlines";
 document.querySelectorAll(".ntab").forEach(function(e){e.classList.toggle("on",e.id=="nt-"+t)});
 document.querySelectorAll(".ntabs a").forEach(function(a){if(a.dataset.t==t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
