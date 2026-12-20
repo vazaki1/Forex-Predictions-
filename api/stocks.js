@@ -1,6 +1,6 @@
 // Vercel serverless function: GET /api/stocks
 // Reads the Marketaux key from the MARKETAUX_KEY environment variable (set it in Vercel, never in the code).
-// The CDN caches each response for 30 minutes, so visitors do not use up the free Marketaux quota.
+// The CDN caches each response for 60 minutes, so visitors do not use up the free Marketaux quota.
 
 const https = (u) => (typeof u === "string" && /^https:\/\//i.test(u) && u.length < 600 ? u : "");
 const text = (s, n) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n);
@@ -11,27 +11,25 @@ module.exports = async (req, res) => {
     res.status(503).json({ error: "Stock news is not configured." });
     return;
   }
-  const q = new URLSearchParams({
-    api_token: key,
-    language: "en",
-    filter_entities: "true",
-    group_similar: "true",
-    sort: "published_at",
-    limit: "12",
-  });
-  let rows;
-  try {
+  const base = { api_token: key, language: "en", sort: "published_at", limit: "12" };
+  // Three different views of the market, so the site has more than a handful of stories.
+  const views = [{}, { industries: "Technology" }, { industries: "Financial Services" }];
+  async function load(extra) {
+    const q = new URLSearchParams({ ...base, ...extra });
     let r = await fetch("https://api.marketaux.com/v1/news/all?" + q, { signal: AbortSignal.timeout(8000) });
     if (!r.ok && r.status !== 429 && r.status !== 401 && r.status !== 403) {
-      // some free plans cap the page size: retry with the smallest one
-      q.set("limit", "3");
+      q.set("limit", "3"); // some free plans cap the page size
       r = await fetch("https://api.marketaux.com/v1/news/all?" + q, { signal: AbortSignal.timeout(8000) });
     }
     if (!r.ok) throw new Error("Marketaux " + r.status);
     const body = await r.json();
-    rows = body && body.data;
-    if (!Array.isArray(rows)) throw new Error("Unexpected response");
-  } catch (e) {
+    if (!body || !Array.isArray(body.data)) throw new Error("Unexpected response");
+    return body.data;
+  }
+  const settled = await Promise.allSettled(views.map(load));
+  const rows = [];
+  settled.forEach((x) => { if (x.status === "fulfilled") rows.push(...x.value); });
+  if (!rows.length) {
     res.status(502).json({ error: "Stock news could not be loaded." });
     return;
   }
@@ -62,6 +60,8 @@ module.exports = async (req, res) => {
     res.status(502).json({ error: "No stock news could be loaded." });
     return;
   }
-  res.setHeader("Cache-Control", "public, s-maxage=1800, stale-while-revalidate=3600");
-  res.status(200).json({ updated: new Date().toISOString(), items });
+  items.sort((a, b) => b.d - a.d);
+  items.length = Math.min(items.length, 24);
+  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=3600");
+  res.status(200).json({ updated: new Date().toISOString(), raw: rows.length, items });
 };
