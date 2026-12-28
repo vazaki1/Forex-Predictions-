@@ -1,16 +1,29 @@
 {
   "daily": {
-    "symbol": "Ethereum (ETH/USD)",
-    "tv": "BITSTAMP:ETHUSD",
+    "symbol": "USD/CAD",
+    "tv": "FX:USDCAD",
     "side": "buy",
-    "timeframe": "Long-term swing idea (12-month chart)",
-    "date": "2026-12-12",
-    "entry": "Not yet. We wait for a buy setup on the lower charts",
-    "target": "5,000 and above",
-    "invalidation": "Price takes the point of no return near 887",
-    "post": "2026-12-12-ethereum-a-long-term-buy-idea-toward-5-000-and-above"
+    "timeframe": "Key trade for 2027 (12-month, weekly and monthly charts)",
+    "date": "2026-12-28",
+    "entry": "Buy setups on lower timeframes, on pullbacks that hold above the Level 2 range",
+    "target": "1.50 first, then 1.62",
+    "invalidation": "Price falls below the bottom of the Level 2 range near 1.348",
+    "post": "2026-12-28-usd-cad-our-key-trade-for-2027-buyers-target-1-50-and-then-1"
   },
   "featured": [
+    {
+      "symbol": "Ethereum (ETH/USD)",
+      "tv": "BITSTAMP:ETHUSD",
+      "side": "buy",
+      "timeframe": "Long-term swing idea (12-month chart)",
+      "date": "2026-12-12",
+      "entry": "Not yet. We wait for a buy setup on the lower charts",
+      "target": "5,000 and above",
+      "invalidation": "Price takes the point of no return near 887",
+      "post": "2026-12-12-ethereum-a-long-term-buy-idea-toward-5-000-and-above",
+      "id": "2026-12-12-ethereum-eth-usd-buy",
+      "status": "open"
+    },
     {
       "symbol": "US100 (Nasdaq 100)",
       "tv": "TVC:NDX",
