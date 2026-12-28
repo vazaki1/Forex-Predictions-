@@ -783,7 +783,7 @@ function ckState(v){var s=v?"granted":"denied";return{ad_storage:s,analytics_sto
 function loadGtm(){if(gtmOn)return;gtmOn=true;try{dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtm.js?id=GTM-WJ584VVL";document.body.appendChild(g)}catch(e){}}
 var MONETAG_ON=true; /* set to true to bring Monetag back; also restore sw.js from tools/monetag-sw.js.txt */
 function loadTags(){if(tagsOn||!MONETAG_ON)return;tagsOn=true;
-[["12443607","https://nap5k.com/tag.min.js"],["12443652","https://al5sm.com/tag.min.js"]].forEach(function(z){try{var s=document.createElement("script");s.dataset.zone=z[0];s.src=z[1];s.async=true;document.body.appendChild(s)}catch(e){}})}
+[["12443607","https://nap5k.com/tag.min.js"],["12443652","https://al5sm.com/tag.min.js"],["328621","https://quge5.com/88/tag.min.js"]].forEach(function(z){try{var s=document.createElement("script");s.dataset.zone=z[0];s.dataset.cfasync="false";s.src=z[1];s.async=true;document.body.appendChild(s)}catch(e){}})}
 function ckBar(show){var b=$("#ckbar");b.hidden=!show}
 function ckChoose(v){ckSet(v);ckBar(false);gtag("consent","update",ckState(v=="yes"));loadGtm();if(v=="yes")setTimeout(loadTags,300)}
 $("#ck-yes").addEventListener("click",function(){ckChoose("yes")});
