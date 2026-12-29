@@ -1,5 +1,76 @@
 [
   {
+    "id": "2026-12-29-crypto-weekly-brief-bounce-in-extreme-fear-bitcoin-at-48-7k",
+    "title": "Crypto weekly brief: bounce in extreme fear, Bitcoin at $48.7K",
+    "date": "2026-12-29",
+    "category": "Crypto",
+    "excerpt": "Total market cap is up 5.6% on the week to $1.77T, but sentiment is still in extreme fear. Bitcoin levels, derivatives, ETF flows and the data calendar.",
+    "affiliate": false,
+    "image": "images/2026-12-29-crypto-weekly-brief-bounce-in-extreme-fear-bitcoin-at-48-7k.webp",
+    "imageW": 1560,
+    "imageH": 819,
+    "imageAlt": "Crypto weekly brief snapshot: market cap 1.77 trillion, Bitcoin 48,676, Ethereum 1,560, Fear and Greed 13",
+    "images": [
+      {
+        "src": "images/2026-12-29-crypto-weekly-brief-bounce-in-extreme-fear-bitcoin-at-48-7k.webp",
+        "w": 1560,
+        "h": 819,
+        "alt": "Crypto weekly brief snapshot: market cap 1.77 trillion, Bitcoin 48,676, Ethereum 1,560, Fear and Greed 13",
+        "caption": "Weekly snapshot, 29 Dec 2026. Data: CoinMarketCap."
+      },
+      {
+        "src": "images/2026-12-29-crypto-weekly-brief-bounce-in-extreme-fear-bitcoin-at-48-7k-2.webp",
+        "w": 1560,
+        "h": 819,
+        "alt": "Bar chart of 7-day performance: BTC +6.92%, ETH +5.78%, BNB +4.20%, SOL +4.06%, XRP +1.81%, AVAX -1.84%",
+        "caption": "7-day change for major coins. Data: CoinMarketCap."
+      },
+      {
+        "src": "images/2026-12-29-crypto-weekly-brief-bounce-in-extreme-fear-bitcoin-at-48-7k-3.webp",
+        "w": 1560,
+        "h": 819,
+        "alt": "Bitcoin dominance donut at 55.36% and Fear and Greed gauge at 13, extreme fear",
+        "caption": "Dominance and sentiment. Data: CoinMarketCap."
+      },
+      {
+        "src": "images/2026-12-29-crypto-weekly-brief-bounce-in-extreme-fear-bitcoin-at-48-7k-4.webp",
+        "w": 1560,
+        "h": 819,
+        "alt": "Bitcoin key levels from 40,864 to 53,566 with price at 48,676",
+        "caption": "Bitcoin levels from daily candles to 28 Dec. Data: CoinMarketCap."
+      }
+    ],
+    "body": [
+      "Crypto ends 2026 on a bounce, but not a confident one. The total market cap is $1.77 trillion, up 5.62% over seven days, yet still down 13.35% over 30 days and far below the $3.28 trillion peak of 15 January. The Fear & Greed Index reads 13, extreme fear. This brief covers what moved, what the derivatives data says, and the dates that could matter in the first two weeks of January.",
+      "[image:2]",
+      "Bitcoin trades near $48,676, up 6.92% on the week. Ethereum is at $1,560 (+5.78%), BNB at $462 (+4.20%), Solana at $59.84 (+4.06%) and XRP at $0.76 (+1.81%). Avalanche, at $5.60, is the only major in our list that fell over the week (-1.84%). Look further out and the picture is much weaker: Bitcoin is down 17.05% over 30 days and 45.58% over one year.",
+      "## Sentiment is still stuck in fear",
+      "The Fear & Greed Index is 13 today, against 9 a week ago and 9 a month ago. That is a small improvement from deep fear, not a mood change. The index hit its yearly low of 2 on 5 December, and its high of 82 (extreme greed) on 27 August, so sentiment has swung across the whole range this year.",
+      "The Altcoin Season Index fell to 35 from 55 a week ago, and Bitcoin dominance rose to 55.36% from 54.1%. In plain terms, this week's bounce was led by Bitcoin and Ethereum rather than smaller coins.",
+      "[image:3]",
+      "## Derivatives: leverage is quiet",
+      "Total derivatives open interest is about $268 billion, down 3.46% over seven days. The yearly high was $877 billion in early January, so traders carry far less leverage than they did a year ago. The average funding rate is a small positive 0.00427%, which means longs are paying shorts only a little, not crowding in.",
+      "Bitcoin liquidations over 24 hours were $45.69 million, with $33.2 million of that from shorts. That is a drop of 67.97% from the previous day. Short sellers were squeezed more than longs, which fits a grinding bounce rather than a panic.",
+      "## Bitcoin: price sits on a decision zone",
+      "On the daily chart, as of the 28 December close, Bitcoin sits almost exactly on its 30-day simple average ($48,800) and the 61.8% Fibonacci retracement ($48,715) of the recent swing. The 7-day average is $48,789, so price, short-term and monthly averages are all bunched together. That usually means the next decisive move is still ahead.",
+      "Momentum is mixed. The 14-day RSI is 46.81, below the neutral 50 mark, while the 7-day RSI is 56.47. The MACD line (-1,567) is still below its signal line (-2,661), but the histogram is positive at 1,094, which shows downside momentum has eased. The 200-day average is far above at $68,250, so the long-term trend is still down.",
+      "[image:4]",
+      "Levels worth watching: above, the 50% retracement at $51,141 and the 38.2% level at $53,566. Below, the 78.6% level at $45,262 and the swing low at $40,864. A daily close back under the cluster near $48,700 would put the lower levels in play. A push through $51,141 would show buyers gaining ground. Neither is a signal on its own.",
+      "## Ethereum",
+      "Ethereum's 30-day average is $1,507 and its 7-day average is $1,564. Price is near both. The 14-day RSI is 51.78 and the MACD histogram is positive at 26.88, a slightly better momentum picture than Bitcoin. The 50% retracement of its recent range is at $1,484 and the 23.6% level is at $1,610. The 200-day average at $2,034 is a long way up.",
+      "## ETF flows: a first sign of return",
+      "US spot Bitcoin ETFs took in about $449 million over three sessions, including $147.9 million on Monday. That is the first three-day inflow run since early December. The bigger picture is still negative: December net outflows are $1.55 billion, the fourth quarter's are nearly $8.3 billion, and year-to-date outflows are about $7.4 billion. Total fund assets fell nearly 48% from the January peak to about $56.1 billion. Three good days do not undo that, but they are worth tracking.",
+      "## Calendar for the next two weeks",
+      "All times UTC.",
+      "- 30 December, 19:00: FOMC minutes. Any hint on the path of rate cuts can move yields and the dollar.\n- 6 January, 13:15: ADP employment for December (consensus 60K, previous 76K).\n- 8 January, 13:30: US Non-Farm Payrolls for December (consensus 25K, previous -6K), plus the unemployment rate.",
+      "Crypto has reacted to US rates and dollar liquidity all year, so these releases can affect it as much as anything on-chain.",
+      "## What we are watching",
+      "First, whether Bitcoin can hold above $48,700 on daily closes. Second, whether the ETF inflow run continues into the new year. Third, whether sentiment moves out of extreme fear without the altcoin side joining in. Thin year-end liquidity can also exaggerate moves in either direction.",
+      "This is market analysis, not advice to buy or sell. Crypto is highly volatile and you can lose everything you put in, so only risk money you can afford to lose. All figures come from CoinMarketCap on 29 December 2026 and change constantly."
+    ],
+    "pair": "BINANCE:BTCUSDT"
+  },
+  {
     "id": "2026-12-28-usd-cad-our-key-trade-for-2027-buyers-target-1-50-and-then-1",
     "title": "USD/CAD: our key trade for 2027, buyers target 1.50 and then 1.62",
     "date": "2026-12-28",
