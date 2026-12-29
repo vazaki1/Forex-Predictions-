@@ -72,3 +72,7 @@ Run it after **any** change to `data/posts.json` (adding a post, recording a res
 ## Stock market news (Marketaux)
 
 The News page has a scrolling stock headline ticker and a Stocks tab with image highlights and sentiment. They are served by `api/stocks.js`, which reads the key from the `MARKETAUX_KEY` environment variable. Add it in Vercel: Project, Settings, Environment Variables, name `MARKETAUX_KEY`, your Marketaux API token (all environments), then redeploy. The key must never be written into the repo. Responses are cached for 60 minutes so the free quota is not used up. Without the key the ticker hides itself and the Stocks tab says news is unavailable.
+
+## Crypto data from CoinMarketCap
+
+On the Charts page, when the chart shows a crypto pair (for example BITSTAMP:BTCUSD or BINANCE:ETHUSDT), a panel above the chart shows the coin's rank, price, 1 hour / 24 hour / 7 day / 30 day change, market cap, volume, supply, plus the whole-market cap, Bitcoin share and the fear and greed reading. It is served by `api/crypto.js`, which reads the key from the `CMC_API_KEY` environment variable. Get a free key at https://pro.coinmarketcap.com, add it in Vercel (Settings, Environment Variables, name `CMC_API_KEY`), then redeploy. Never write the key into the repo. Answers are cached for 10 minutes to save the monthly credits. Without the key the panel simply stays hidden.

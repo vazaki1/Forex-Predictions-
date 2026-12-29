@@ -55,6 +55,14 @@ h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:99px;font-size:15px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.cmc{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 16px;margin:0 0 10px;min-height:96px}
+.cmc-h{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.cmc-h b{font-size:18px}.cmc-h span{color:var(--muted);font-size:13.5px}
+.cmc-p{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.cmc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px 14px;margin-top:8px}
+.cmc-g div{font-size:15px;font-weight:600}.cmc-g small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.cmc .u{color:var(--up)}.cmc .d{color:var(--down)}
+.cmc-f{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .ctools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .ctools button{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14.5px;color:var(--text);background:var(--bg);text-decoration:none;cursor:pointer}
 .ctools button:hover{border-color:var(--brand);color:var(--brand)}
@@ -347,6 +355,7 @@ body:not(.ready) #v-home section,body:not(.ready) #v-news section,body:not(.read
 <p class="fine" id="cs-note" role="status" style="margin:0 0 6px"></p>
 <div class="chips" id="chips"></div>
 <div class="ctools"><button type="button" id="c-tall" aria-pressed="false">Taller chart</button><button type="button" id="c-full">Full screen</button><span class="fine">Zoom: scroll or pinch on the chart. Drag the price or time axis to stretch it. Drawing tools are on the left.</span></div>
+<div class="cmc" id="cmc" hidden></div>
 <div class="chartbox" id="chart"></div>
 <div class="ad" aria-label="Advertisement">Ad slot</div></section></div>
 
@@ -533,7 +542,18 @@ var sym="FX:EURUSD",loaded={};
 function cFull(on){var c=$("#chart"),b=$("#cfx");c.classList.toggle("full",on);document.body.style.overflow=on?"hidden":"";if(on&&!b){b=document.createElement("button");b.id="cfx";b.type="button";b.textContent="Close full screen";b.onclick=function(){cFull(false)};document.body.appendChild(b)}if(b)b.hidden=!on}
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&$("#chart").classList.contains("full"))cFull(false)});
 document.addEventListener("click",function(e){var t=e.target;if(t.id=="c-full")cFull(true);if(t.id=="c-tall"){var on=$("#chart").classList.toggle("tall");t.setAttribute("aria-pressed",on);t.textContent=on?"Normal size":"Taller chart"}});
-function chart(){widget($("#chart"),"advanced-chart",{autosize:true,symbol:sym,interval:"60",timezone:"Etc/UTC",style:"1",locale:"en",allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,save_image:true,details:false,hotlist:false,calendar:false,support_host:"https://www.tradingview.com"})}
+var CMCX="BINANCE BITSTAMP COINBASE BYBIT KRAKEN OKX CRYPTO BITFINEX GEMINI KUCOIN BITGET GATEIO MEXC",CMCQ=["USDT","USDC","USD","EUR","GBP","BTC","ETH"],cmcN=0;
+function cmcSym(tv){var m=/^([A-Z0-9]+):([A-Z0-9.]+?)(\.P)?$/.exec(String(tv||"").toUpperCase());if(!m||CMCX.split(" ").indexOf(m[1])<0)return null;var s=m[2];for(var i=0;i<CMCQ.length;i++){var q=CMCQ[i];if(s.length>q.length+1&&s.slice(-q.length)==q)return s.slice(0,-q.length)}return null}
+function fmtBig(n){if(n==null)return"n/a";var a=Math.abs(n);return"$"+(a>=1e12?(n/1e12).toFixed(2)+" T":a>=1e9?(n/1e9).toFixed(2)+" B":a>=1e6?(n/1e6).toFixed(1)+" M":Math.round(n).toLocaleString("en-US"))}
+function fmtP(n){if(n==null)return"n/a";var d=n>=100?2:n>=1?3:n>=.01?4:8;return"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:d})}
+function fmtC(n){return n==null?"n/a":'<span class="'+(n>=0?"u":"d")+'">'+(n>=0?"▲ ":"▼ ")+Math.abs(n).toFixed(2)+"%</span>"}
+function cmcLoad(){var b=$("#cmc"),s=cmcSym(sym),id=++cmcN;if(!s){b.hidden=true;return}b.hidden=false;b.innerHTML='<p class="cmc-f">Loading crypto data</p>';
+fetch("api/crypto?symbol="+encodeURIComponent(s)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(id!=cmcN)return;var c=d.coin,m=d.market,f=d.fear;
+b.innerHTML='<div class="cmc-h"><b>'+esc(c.name)+" ("+esc(c.symbol)+')</b><span>Rank #'+c.rank+'</span><span class="cmc-p">'+fmtP(c.price)+"</span></div>"
++'<div class="cmc-g"><div><small>1 hour</small>'+fmtC(c.c1h)+"</div><div><small>24 hours</small>"+fmtC(c.c24)+"</div><div><small>7 days</small>"+fmtC(c.c7)+"</div><div><small>30 days</small>"+fmtC(c.c30)+"</div><div><small>Market cap</small>"+fmtBig(c.cap)+"</div><div><small>24h volume</small>"+fmtBig(c.vol)+"</div>"+(c.dom!=null?"<div><small>Share of crypto market</small>"+c.dom.toFixed(2)+"%</div>":"")+(c.sup!=null?"<div><small>Circulating supply</small>"+Math.round(c.sup).toLocaleString("en-US")+"</div>":"")+"</div>"
++(m||f?'<p class="cmc-f">Whole market: '+(m&&m.cap!=null?fmtBig(m.cap)+(m.capChange!=null?" ("+(m.capChange>=0?"+":"−")+Math.abs(m.capChange).toFixed(2)+"% in 24h)":""):"")+(m&&m.btcDom!=null?" · Bitcoin share "+m.btcDom.toFixed(1)+"%":"")+(f?" · Fear and greed "+f.value+(f.label?" ("+esc(f.label)+")":""):"")+"</p>":"")
++'<p class="cmc-f">Data by <a href="https://coinmarketcap.com/currencies/'+esc(c.slug)+'/" target="_blank" rel="noopener nofollow">CoinMarketCap</a>. Updated every few minutes. Not advice.</p>'}).catch(function(){if(id==cmcN)$("#cmc").hidden=true})}
+function chart(){cmcLoad();widget($("#chart"),"advanced-chart",{autosize:true,symbol:sym,interval:"60",timezone:"Etc/UTC",style:"1",locale:"en",allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,save_image:true,details:false,hotlist:false,calendar:false,support_host:"https://www.tradingview.com"})}
 function tape(){widget($("#tape"),"ticker-tape",{symbols:[{proName:"FX:EURUSD",title:"EUR/USD"},{proName:"FX:GBPUSD",title:"GBP/USD"},{proName:"FX:USDJPY",title:"USD/JPY"},{proName:"OANDA:XAUUSD",title:"Gold"},{proName:"BITSTAMP:BTCUSD",title:"BTC"},{proName:"BITSTAMP:ETHUSD",title:"ETH"}],showSymbolLogo:false,displayMode:"adaptive",locale:"en"})}
 function chips(){$("#chips").innerHTML=PAIRS.map(function(p){return '<button class="chip" data-s="'+p[1]+'" aria-pressed="'+(p[1]==sym)+'">'+p[0]+'</button>'}).join("")}
 $("#chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;sym=b.dataset.s;chips();chart()};
